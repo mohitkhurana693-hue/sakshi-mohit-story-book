@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ek Kahani... Tum, Main Aur Hum — For Sakshi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Rozha+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --velvet-deep: #2a0813;
+      --velvet-mid: #4a1023;
+      --velvet-rose: #6d1834;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #997a15;
+      --ivory-bg: #fffaf5;
+      --ivory-warm: #fdf2e9;
+      --ink-dark: #2c131b;
+      --ink-muted: #5c3340;
+      --reader-font-size: 1.125rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #4d1125 0%, #24050e 60%, #140207 100%);
+      font-family: 'Noto Serif Devanagari', serif;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-rozha {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+    }
+
+    /* Ambient floating sparkles & petals canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Celebration overlay canvas */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Book Wrapper & 3D Perspective */
+    .book-stage {
+      perspective: 2200px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Luxury Velvet Cover */
+    .velvet-cover {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(168, 45, 84, 0.45), transparent 60%),
+        radial-gradient(circle at 80% 85%, rgba(212, 175, 55, 0.16), transparent 55%),
+        linear-gradient(145deg, #571127 0%, #380918 55%, #23040d 100%);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 2px rgba(212, 175, 55, 0.55),
+        inset 0 0 40px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .velvet-cover::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .velvet-cover::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(243, 229, 171, 0.32);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    /* Subtle gold shimmer sweep on cover */
+    .gold-shimmer {
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(243, 229, 171, 0.08) 45%,
+        rgba(243, 229, 171, 0.22) 50%,
+        rgba(243, 229, 171, 0.08) 55%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      animation: shimmerSweep 6.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 40% { left: -120%; }
+      85%, 100% { left: 170%; }
+    }
+
+    .gold-foil-text {
+      background: linear-gradient(135deg, #f9eebc 0%, #d4af37 45%, #f5df8d 70%, #b38b1d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.22);
+    }
+
+    /* Arch Photo Frame */
+    .arch-frame {
+      border-radius: 999px 999px 24px 24px;
+      border: 2.5px solid #d4af37;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(212, 175, 55, 0.25),
+        inset 0 0 18px rgba(42, 8, 19, 0.6);
+      background: linear-gradient(180deg, rgba(95, 22, 46, 0.7), rgba(36, 5, 14, 0.9));
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .arch-frame:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Ivory Paper Page */
+    .ivory-page {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.08), transparent 35%),
+        radial-gradient(circle at 100% 100%, rgba(168, 45, 84, 0.06), transparent 40%),
+        linear-gradient(180deg, #fffcf8 0%, #fdf4ea 100%);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(212, 175, 55, 0.45),
+        inset 0 0 32px rgba(214, 185, 148, 0.28);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s ease;
+    }
+
+    /* Spine shadow effect on left */
+    .ivory-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      background: linear-gradient(90deg, rgba(64, 22, 34, 0.12) 0%, rgba(64, 22, 34, 0.03) 50%, transparent 100%);
+      pointer-events: none;
+      border-top-left-radius: inherit;
+      border-bottom-left-radius: inherit;
+    }
+
+    /* Flip animations */
+    .flip-out-next {
+      animation: flipOutNext 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .flip-in-next {
+      animation: flipInNext 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .flip-out-prev {
+      animation: flipOutPrev 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .flip-in-prev {
+      animation: flipInPrev 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes flipOutNext {
+      0% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+      100% { opacity: 0; transform: rotateY(-14deg) translateX(-28px) scale(0.98); }
+    }
+    @keyframes flipInNext {
+      0% { opacity: 0; transform: rotateY(14deg) translateX(28px) scale(0.98); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+    }
+    @keyframes flipOutPrev {
+      0% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+      100% { opacity: 0; transform: rotateY(14deg) translateX(28px) scale(0.98); }
+    }
+    @keyframes flipInPrev {
+      0% { opacity: 0; transform: rotateY(-14deg) translateX(-28px) scale(0.98); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+    }
+
+    /* Ornate Shayari Card */
+    .shayari-card {
+      background: linear-gradient(135deg, #4b0f23 0%, #2d0713 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 12px 28px rgba(45, 7, 19, 0.28),
+        inset 0 0 22px rgba(212, 175, 55, 0.14);
+      position: relative;
+    }
+
+    .shayari-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(243, 229, 171, 0.28);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    /* Story Body Typography */
+    .story-body p {
+      font-size: var(--reader-font-size);
+      line-height: 1.95;
+      margin-bottom: 1.15rem;
+      color: #2b121a;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-body p:first-of-type::first-letter {
+      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-size: 2.75rem;
+      line-height: 0.95;
+      float: left;
+      margin-right: 0.55rem;
+      margin-top: 0.15rem;
+      color: #7c1938;
+    }
+
+    /* Custom Scrollbar for Page Content */
+    .page-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .page-scroll::-webkit-scrollbar-track {
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 999px;
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(153, 122, 21, 0.45);
+      border-radius: 999px;
+    }
+    .page-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(153, 122, 21, 0.7);
+    }
+
+    /* Gold Button */
+    .btn-royal-gold {
+      background: linear-gradient(135deg, #f3dc8c 0%, #d4af37 50%, #b58d1b 100%);
+      color: #290611;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: all 0.25s ease;
+    }
+    .btn-royal-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .btn-royal-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Drawer transition */
+    .toc-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-200 selection:text-rose-950">
+
+  <!-- Ambient Golden Sparkles & Petals -->
+  <canvas id="ambientCanvas"></canvas>
+  <!-- Birthday Celebration Petals & Hearts Canvas -->
+  <canvas id="celebrationCanvas"></canvas>
+
+  <!-- Hidden File Inputs for Cover & Epilogue Photos -->
+  <input type="file" id="coverPhotoInput" accept="image/*" class="hidden" />
+  <input type="file" id="epiloguePhotoInput" accept="image/*" class="hidden" />
+
+  <!-- Top Luxury Navigation Bar (Visible when inside book) -->
+  <header id="topBar" class="hidden sticky top-0 z-30 w-full bg-[#24050e]/90 backdrop-blur-md border-b border-amber-500/30 px-3 sm:px-6 py-2.5 shadow-lg">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <!-- Left: Cover & TOC -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button id="goCoverBtn" title="कवर पेज (Cover)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-amber-400/40 text-amber-200 hover:bg-amber-400/15 text-xs sm:text-sm transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="hidden sm:inline">कवर</span>
+        </button>
+
+        <button id="openTocBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-amber-400/40 text-amber-200 hover:bg-amber-400/15 text-xs sm:text-sm transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>अध्याय सूची</span>
+        </button>
+      </div>
+
+      <!-- Center: Book Title -->
+      <div class="text-center truncate px-1">
+        <span class="font-playfair italic text-amber-300/95 text-xs sm:text-base tracking-wide">Ek Kahani... Tum, Main Aur Hum</span>
+      </div>
+
+      <!-- Right: Font Size Controls -->
+      <div class="flex items-center gap-1 sm:gap-1.5">
+        <button id="fontDecBtn" aria-label="Decrease font size" class="w-8 h-8 rounded-lg border border-amber-400/40 text-amber-200 hover:bg-amber-400/15 text-xs font-semibold flex items-center justify-center transition">A-</button>
+        <button id="fontIncBtn" aria-label="Increase font size" class="w-8 h-8 rounded-lg border border-amber-400/40 text-amber-200 hover:bg-amber-400/15 text-sm font-semibold flex items-center justify-center transition">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-8 book-stage w-full">
+
+    <!-- ==================== COVER VIEW ==================== -->
+    <section id="coverView" class="w-full max-w-xl mx-auto">
+      <div class="velvet-cover rounded-2xl p-6 sm:p-10 text-center text-amber-100">
+        <div class="gold-shimmer"></div>
+
+        <!-- Top Ornamental Header -->
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/40 bg-black/25 text-amber-300 text-xs sm:text-sm tracking-widest uppercase font-cormorant mb-5">
+            <span>✦</span>
+            <span>Happy Birthday, Sakshi • 6 December</span>
+            <span>✦</span>
+          </div>
+
+          <!-- Cover Arch Photo Frame -->
+          <div class="relative group mb-6">
+            <div id="coverPhotoFrame" class="arch-frame w-44 h-56 sm:w-52 sm:h-64 overflow-hidden flex flex-col items-center justify-center cursor-pointer relative" title="कवर फ़ोटो जोड़ें या बदलें">
+              <img id="coverPhotoImg" src="1000360380.jpg" alt="Mohit & Sakshi" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('coverPhotoPlaceholder').classList.remove('hidden');" />
+              <!-- Romantic Artistic Fallback Illustration -->
+              <div id="coverPhotoPlaceholder" class="hidden flex-col items-center justify-center p-4 text-center">
+                <svg class="w-20 h-20 sm:w-24 sm:h-24 text-amber-300/90 mb-2 drop-shadow" viewBox="0 0 120 120" fill="none">
+                  <!-- Moon & Stars -->
+                  <circle cx="60" cy="54" r="34" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55" />
+                  <path d="M74 26c-9 2-15 11-13 20 2 9 11 15 20 13-4 6-12 9-20 7-10-2-16-12-14-22 2-10 12-16 22-14 2 0 3 1 5 2z" fill="currentColor" opacity="0.25" />
+                  <!-- Intertwined Hearts -->
+                  <path d="M52 68c-6-6-15-6-20 0-5 6-5 15 1 21l19 18 19-18c6-6 6-15 1-21-5-6-14-6-20 0z" stroke="#f3e5ab" stroke-width="2" fill="rgba(212,175,55,0.2)" />
+                  <path d="M68 62c-5-5-12-5-16 0-4 5-4 12 1 17l15 14 15-14c5-5 5-12 1-17-4-5-11-5-16 0z" stroke="#d4af37" stroke-width="2" fill="rgba(243,229,171,0.22)" />
+                  <!-- Sparkles -->
+                  <path d="M32 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zM88 44l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5z" fill="#f3e5ab" />
+                </svg>
+                <span class="font-cormorant italic text-amber-200/90 text-sm">Mohit &amp; Sakshi</span>
+                <span class="text-[11px] text-amber-300/70 mt-1">फ़ोटो लगाने के लिए टैप करें</span>
+              </div>
+            </div>
+
+            <!-- Discreet Add/Change Photo Pill -->
+            <button id="addCoverPhotoBtn" type="button" class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 hover:bg-black/65 border border-amber-400/45 text-amber-200 text-xs transition">
+              <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span id="coverPhotoBtnText">Change Cover Photo</span>
+            </button>
+          </div>
+
+          <!-- Ornamental Divider -->
+          <div class="flex items-center justify-center gap-3 w-48 my-1">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-400/70"></span>
+            <span class="text-amber-300 text-sm">❦</span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-400/70"></span>
+          </div>
+
+          <!-- Main Book Title -->
+          <h1 class="font-playfair font-bold text-3xl sm:text-4xl md:text-[2.65rem] leading-tight gold-foil-text mt-2 mb-3 tracking-wide">
+            Ek Kahani...<br />Tum, Main Aur Hum
+          </h1>
+
+          <!-- English Subtitle -->
+          <p class="font-cormorant italic text-lg sm:text-xl text-amber-100/90 max-w-md mx-auto leading-relaxed mb-5">
+            “A story that was never meant to be written, but was meant to be lived.”
+          </p>
+
+          <!-- Dedication -->
+          <div class="border-t border-b border-amber-400/30 py-2.5 px-4 mb-7 w-full max-w-sm">
+            <p class="font-cormorant text-base sm:text-lg text-amber-200 tracking-wide">
+              Written with love, for <span class="font-semibold text-amber-300">Sakshi</span>
+            </p>
+            <p class="text-xs text-amber-300/80 font-cormorant italic mt-0.5">— तुम्हारा मोहित</p>
+          </div>
+
+          <!-- Open Book CTA -->
+          <button id="openBookBtn" type="button" class="btn-royal-gold px-7 py-3.5 rounded-full font-semibold text-base sm:text-lg flex items-center gap-2.5 tracking-wide cursor-pointer">
+            <span>किताब खोलें</span>
+            <span class="font-cormorant italic font-normal text-sm sm:text-base">(Open Our Story)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== READER VIEW ==================== -->
+    <section id="readerView" class="hidden w-full max-w-3xl mx-auto flex-col items-center">
+      <!-- Ivory Book Page Card -->
+      <article id="bookPageCard" class="ivory-page w-full rounded-2xl p-5 sm:p-10 md:p-12 relative">
+
+        <!-- Ornate Golden Corner Filigrees -->
+        <svg class="w-10 h-10 sm:w-14 sm:h-14 text-amber-600/50 absolute top-3 left-3 pointer-events-none" viewBox="0 0 64 64" fill="none">
+          <path d="M4 60V16C4 9.373 9.373 4 16 4h44" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10 48V18c0-4.418 3.582-8 8-8h30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx="16" cy="16" r="3" fill="currentColor" />
+        </svg>
+        <svg class="w-10 h-10 sm:w-14 sm:h-14 text-amber-600/50 absolute top-3 right-3 pointer-events-none rotate-90" viewBox="0 0 64 64" fill="none">
+          <path d="M4 60V16C4 9.373 9.373 4 16 4h44" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10 48V18c0-4.418 3.582-8 8-8h30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx="16" cy="16" r="3" fill="currentColor" />
+        </svg>
+        <svg class="w-10 h-10 sm:w-14 sm:h-14 text-amber-600/50 absolute bottom-3 left-3 pointer-events-none -rotate-90" viewBox="0 0 64 64" fill="none">
+          <path d="M4 60V16C4 9.373 9.373 4 16 4h44" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10 48V18c0-4.418 3.582-8 8-8h30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx="16" cy="16" r="3" fill="currentColor" />
+        </svg>
+        <svg class="w-10 h-10 sm:w-14 sm:h-14 text-amber-600/50 absolute bottom-3 right-3 pointer-events-none rotate-180" viewBox="0 0 64 64" fill="none">
+          <path d="M4 60V16C4 9.373 9.373 4 16 4h44" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10 48V18c0-4.418 3.582-8 8-8h30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx="16" cy="16" r="3" fill="currentColor" />
+        </svg>
+
+        <!-- Page Header -->
+        <header class="text-center border-b border-amber-700/20 pb-5 mb-6 pt-2">
+          <div id="chapterTag" class="inline-block px-3.5 py-1 rounded-full bg-rose-950/10 border border-amber-700/30 text-rose-900 font-cormorant font-semibold uppercase tracking-widest text-xs sm:text-sm mb-2">
+            Chapter 01
+          </div>
+          <h2 id="chapterTitle" class="font-rozha text-2xl sm:text-3xl md:text-[2.1rem] text-[#591127] leading-snug">
+            एक तस्वीर, दो अजनबी और कुछ अनजाने इत्तेफ़ाक़
+          </h2>
+          <div class="flex items-center justify-center gap-2 mt-3 text-amber-700/70 text-xs">
+            <span>⸻</span>
+            <span>❦</span>
+            <span>⸻</span>
+          </div>
+        </header>
+
+        <!-- Page Story Content -->
+        <div id="chapterBody" class="story-body"></div>
+
+        <!-- Epilogue Special Section (Rendered only on Page 10) -->
+        <div id="epilogueSpecial" class="hidden mt-8 pt-6 border-t border-amber-700/25">
+          <!-- Epilogue Photo Frame -->
+          <div class="flex flex-col items-center mb-7">
+            <div id="epiloguePhotoFrame" class="arch-frame w-44 h-52 sm:w-52 sm:h-60 overflow-hidden flex flex-col items-center justify-center cursor-pointer relative" title="यादगार तस्वीर जोड़ें">
+              <img id="epiloguePhotoImg" src="1000360384.jpg" alt="Mohit & Sakshi Memory" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('epiloguePhotoPlaceholder').classList.remove('hidden');" />
+              <div id="epiloguePhotoPlaceholder" class="hidden flex-col items-center justify-center p-4 text-center">
+                <svg class="w-16 h-16 text-amber-300/90 mb-2" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 54s-20-12.5-20-26a11 11 0 0120-6.5A11 11 0 0152 28c0 13.5-20 26-20 26z" stroke="currentColor" stroke-width="2" fill="rgba(212,175,55,0.2)" />
+                  <circle cx="32" cy="27" r="4" fill="#f3e5ab" />
+                </svg>
+                <span class="font-cormorant italic text-amber-200 text-sm">हमारी एक ख़ास तस्वीर</span>
+                <span class="text-[11px] text-amber-300/75 mt-1">फ़ोटो जोड़ने के लिए टैप करें</span>
+              </div>
+            </div>
+            <button id="addEpiloguePhotoBtn" type="button" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-950 text-amber-200 hover:bg-rose-900 border border-amber-500/50 text-xs transition shadow">
+              <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span id="epiloguePhotoBtnText">Change Photo</span>
+            </button>
+          </div>
+
+          <!-- Meri Aakhiri Baat Tumse Box -->
+          <div class="rounded-2xl bg-gradient-to-br from-rose-950/10 via-amber-500/10 to-rose-900/10 border border-amber-700/35 p-5 sm:p-7 text-center mb-7">
+            <h3 class="font-rozha text-xl sm:text-2xl text-rose-950 mb-3">मेरी आख़िरी बात तुमसे...</h3>
+            <p class="text-base sm:text-lg text-[#3d1120] leading-relaxed font-medium italic">
+              सफ़र अभी बाक़ी है, मंज़िल का इंतज़ार है,<br />
+              तेरा हाथ थामने का अब भी वही ख़ुमार है।<br />
+              कुछ फ़ैसले वक़्त के हाथों में छोड़ रखे हैं,<br />
+              मगर मेरा हर आने वाला कल तेरे नाम है।
+            </p>
+          </div>
+
+          <!-- Birthday Celebration Button -->
+          <div class="text-center mb-4">
+            <button id="celebrateBtn" type="button" class="btn-royal-gold px-6 sm:px-8 py-3.5 rounded-full font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2 shadow-xl cursor-pointer">
+              <span>Happy Birthday Sakshi — 6 December ❤️</span>
+            </button>
+            <p id="celebrateHint" class="text-xs text-rose-900/75 mt-2 font-cormorant italic">
+              (जश्न मनाने के लिए ऊपर बटन पर टैप करें ✨)
+            </p>
+          </div>
+        </div>
+
+        <!-- Shayari Card -->
+        <div id="shayariContainer" class="shayari-card rounded-xl p-5 sm:p-7 mt-8 text-center">
+          <div class="text-amber-400/80 text-xs tracking-widest uppercase font-cormorant mb-2">✦ दिल की शायरी ✦</div>
+          <p id="shayariText" class="text-amber-100 text-base sm:text-lg italic leading-loose font-medium whitespace-pre-line"></p>
+        </div>
+
+        <!-- Page Footer -->
+        <footer class="mt-8 pt-4 border-t border-amber-700/20 flex items-center justify-between text-xs sm:text-sm text-rose-900/75 font-cormorant">
+          <span>Ek Kahani... Tum, Main Aur Hum</span>
+          <span id="pageIndicator" class="font-semibold text-rose-950">पन्ना 1 / 10</span>
+        </footer>
+      </article>
+
+      <!-- Bottom Navigation Controls -->
+      <nav class="w-full max-w-3xl mt-5 mb-4 flex items-center justify-between gap-3 px-1">
+        <button id="prevPageBtn" type="button" class="flex-1 sm:flex-initial sm:min-w-[155px] px-4 py-3 rounded-xl bg-[#380918] hover:bg-[#4d0e22] disabled:opacity-40 disabled:pointer-events-none border border-amber-400/45 text-amber-100 font-medium text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>पिछला पन्ना</span>
+        </button>
+
+        <!-- Progress Dots (Desktop/Tablet) -->
+        <div id="progressDots" class="hidden md:flex items-center gap-1.5"></div>
+
+        <button id="nextPageBtn" type="button" class="flex-1 sm:flex-initial sm:min-w-[155px] px-4 py-3 rounded-xl btn-royal-gold font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+          <span id="nextBtnLabel">अगला पन्ना</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
+    </section>
+
+  </main>
+
+  <!-- ==================== TABLE OF CONTENTS MODAL / DRAWER ==================== -->
+  <div id="tocBackdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="tocModal" class="w-full max-w-lg rounded-2xl bg-[#2d0713] border border-amber-400/50 text-amber-100 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-amber-400/25 bg-[#22040d]">
+        <div>
+          <h3 class="font-rozha text-xl text-amber-300">अध्याय सूची (Chapters)</h3>
+          <p class="font-cormorant italic text-xs text-amber-200/75">किसी भी अध्याय पर सीधे जाने के लिए चुनें</p>
+        </div>
+        <button id="closeTocBtn" class="w-9 h-9 rounded-full border border-amber-400/35 text-amber-200 hover:bg-amber-400/15 flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+      <div id="tocList" class="max-h-[65vh] overflow-y-auto p-3 sm:p-4 space-y-2 page-scroll"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== COMPLETE STORY DATA (EXACT TEXT) ====================
+    const storyPages = [
+      {
+        tag: "Chapter 01",
+        title: "एक तस्वीर, दो अजनबी और कुछ अनजाने इत्तेफ़ाक़",
+        paragraphs: [
+          "कभी-कभी ज़िंदगी की सबसे खूबसूरत कहानियाँ किसी ख़ास मुलाक़ात से नहीं, बल्कि एक छोटे-से इत्तेफ़ाक़ से शुरू होती हैं। न कोई इरादा होता है, न कोई उम्मीद और न ही इस बात का ज़रा-सा एहसास कि आने वाले वक़्त में कोई अनजान शख़्स हमारी ज़िंदगी का इतना अहम हिस्सा बन जाएगा।",
+          "हमारी कहानी की शुरुआत भी कुछ ऐसी ही थी।",
+          "बात उस वक़्त की है जब मेरे भाई और उनके कुछ दोस्तों ने मिलकर एक ऑनलाइन पोएट्री शो आयोजित करने का फ़ैसला किया। इस कार्यक्रम का नाम रखा गया था 'मुसन्निफ़'। यह उन सभी लोगों के लिए एक खुला मंच था जिन्हें लिखने का शौक़ था, जो अपने अल्फ़ाज़ के ज़रिए अपने ख़यालात और एहसास दूसरों तक पहुँचाना चाहते थे।",
+          "इस पूरे कार्यक्रम की तैयारियाँ चल रही थीं। कोई पोस्टर बनाने में लगा था, कोई एडिटिंग में, कोई शायरियाँ लिख रहा था और कोई कार्यक्रम के दूसरे इंतज़ाम संभाल रहा था।",
+          "इन्हीं सब लोगों में एक नाम था—साक्षी।",
+          "वह इस कार्यक्रम का बैकएंड संभाल रही थी। पोस्टर्स बनाना, एडिटिंग करना और कभी-कभी अपनी तरफ़ से कुछ शायरियाँ लिखना, इन सबमें उसकी भी अहम भूमिका थी।",
+          "दूसरी तरफ़ मैं भी इस कार्यक्रम के बैकएंड का हिस्सा था। मेरी ज़िम्मेदारी कुछ अलग थी। प्रतियोगियों से संपर्क करना, उन्हें उनके स्लॉट्स की जानकारी देना, उनके लिंक्स साझा करना और अगर किसी को कोई परेशानी या सवाल होता तो उसे सुनना और उसका समाधान करना।",
+          "हम दोनों एक ही कार्यक्रम का हिस्सा थे। एक ही टीम में थे। एक ही मक़सद के लिए काम कर रहे थे, लेकिन उस वक़्त तक एक-दूसरे के लिए बिल्कुल अजनबी थे।",
+          "साक्षी मेरे भाई की दोस्त थी, लेकिन मेरी उससे कोई जान-पहचान नहीं थी।",
+          "फिर एक दिन टीम की लिस्ट में उसने मेरी तस्वीर देखी।",
+          "और शायद हमारी कहानी का पहला दिलचस्प क़िस्सा वहीं से शुरू होता है।",
+          "मेरी तस्वीर देखकर उसके मन में मेरे लिए कोई ख़ास अच्छी राय नहीं बनी। मेरे टेढ़े-मेढ़े दाँत, घुँघराले बाल और साँवला रंग देखकर उसने मन ही मन सोचा कि मैं कोई ख़ास आकर्षक लड़का तो हूँ नहीं, फिर इसकी कोई गर्लफ्रेंड कैसे हो सकती है?",
+          "उसे क्या पता था कि जिस लड़के की तस्वीर देखकर वह ये सवाल कर रही है, उसकी ज़िंदगी में पहले से ही एक लड़की मौजूद थी।",
+          "एक ऐसा रिश्ता, जिसे मैंने लगभग दस सालों से बेहद निजी रखा हुआ था। मेरी एक गर्लफ्रेंड थी, लेकिन इस बात की भनक साक्षी को तो दूर, उस वक़्त इस कहानी के दूसरे किरदारों को भी नहीं थी।",
+          "वह मेरी एक तस्वीर देखकर मेरे बारे में न जाने क्या-क्या सोच चुकी थी, और मैं... मैं तो इस बात से भी बेख़बर था कि मुसन्निफ़ की उस टीम में साक्षी नाम की भी कोई लड़की है।",
+          "शायद हमारी कहानी का यही सबसे ख़ूबसूरत इत्तेफ़ाक़ था—एक तरफ़ कोई मुझे देख चुका था और दूसरी तरफ़ मुझे अभी यह भी नहीं पता था कि मेरी कहानी में किसी का आना बाक़ी है।",
+          "मुसन्निफ़ का आयोजन उस दौर में हुआ था, जब पूरी दुनिया कोरोना महामारी के साये में थी। बाहर की दुनिया ठहरी हुई थी, लेकिन हमारे घर में एक अलग ही हलचल थी। मुसन्निफ़ का पूरा संचालन हमने अपने घर से ही किया था। पर्दे के पीछे रहकर सब कुछ संभालना, लोगों से संपर्क करना और कार्यक्रम को सफल बनाने की कोशिश करना—इन सबके बीच आख़िरकार वह दिन भी आ गया जब मुसन्निफ़ का आयोजन संपन्न हुआ।",
+          "कार्यक्रम अच्छा रहा। सबने अपनी-अपनी ज़िम्मेदारियाँ निभाईं और इस तरह मुसन्निफ़ की एक खूबसूरत याद हमारे साथ जुड़ गई।",
+          "लेकिन इस आयोजन के ख़त्म होने के साथ ही हमारी कहानी का वह हिस्सा भी जैसे वहीं ठहर गया।",
+          "न मैंने कभी साक्षी से संपर्क करने की कोशिश की और न ही उसकी तरफ़ से कभी कोई कॉल या मैसेज आया। इसकी वजह भी सीधी-सी थी—मैं तो जानता तक नहीं था कि साक्षी नाम की कोई लड़की भी इस पूरी टीम का हिस्सा थी।",
+          "फिर लगभग एक साल बीत गया।",
+          "इस बीच एक और पोएट्री इवेंट आयोजित करने का ख़याल आया। इस बार कार्यक्रम का नाम रखा गया 'फ़िरदौस'। बाद में मुझे पता चला कि इस नाम का सुझाव भी साक्षी ने ही मेरे भाई को दिया था।",
+          "मुसन्निफ़ और फ़िरदौस के बीच गुज़रे उस एक साल में साक्षी मुझे थोड़ा और जान चुकी थी। वह मेरी इंस्टाग्राम आईडी देख चुकी थी, मेरी तस्वीरें भी देख चुकी थी और शायद मेरे बारे में अपनी एक राय भी बना चुकी थी। उसकी नज़र में मैं बस एक आम-सा लड़का था, जिसमें कुछ ख़ास नहीं था।",
+          "मगर हमारी कहानी में अभी एक और छोटा-सा इत्तेफ़ाक़ होना बाक़ी था।",
+          "फ़िरदौस का आयोजन हुआ और इस बार मैं सिर्फ़ पर्दे के पीछे काम करने वालों में शामिल नहीं था, बल्कि मैंने अपनी एक शायरी कैमरे के सामने आकर सुनाई भी थी। साक्षी ने वह शायरी सुनी थी। इस तरह बिना किसी बातचीत के ही वह मेरी आवाज़ और मेरे अल्फ़ाज़ से भी परिचित हो चुकी थी।",
+          "फ़िरदौस भी अच्छे से संपन्न हो गया।",
+          "इसके कुछ समय बाद मेरे भाई का जन्मदिन आने वाला था। साक्षी को उनके जन्मदिन के लिए एक कोलाज तैयार करना था, जिसके लिए उसे मेरे भाई की बहुत-सी तस्वीरों की ज़रूरत थी। लेकिन इसमें एक छोटी-सी परेशानी थी—वह यह सब मेरे भाई से सीधे नहीं माँग सकती थी, क्योंकि उसे सरप्राइज़ जो देना था।",
+          "साक्षी का पहला मैसेज आया तो उसमें किसी तरह की बेफ़िक्री या अपनापन नहीं, बल्कि एक अजनबी से बात करने वाला पूरा लिहाज़ था।",
+          "उसने बड़े औपचारिक अंदाज़ में लिखा था—\n“Hello Sir, आपसे एक काम था। क्या आपके भाई की कुछ तस्वीरें मिल सकती हैं? मुझे उनके बर्थडे के लिए एक कोलाज बनाना है।”",
+          "उस वक़्त हमारी बातचीत का अंदाज़ भी कुछ ऐसा ही था—न कोई ख़ास अपनापन, न कोई लंबी बातचीत और न ही किसी तरह का कोई व्यक्तिगत जुड़ाव। बस एक ज़रूरत थी और उसी सिलसिले में किया गया एक मैसेज।",
+          "मैंने भी उसकी बात को सामान्य रूप से लिया। कुछ तस्वीरें भेजीं, फिर कुछ और भेजीं और फिर कुछ और। लेकिन हर बार तस्वीरों की फ़ेहरिस्त बढ़ती ही जा रही थी और मेरी परेशानी भी।",
+          "आख़िरकार एक वक़्त ऐसा आया जब मैं पूरी तरह थक चुका था। मैंने अपने भाई से ही कह दिया कि कैसी दोस्त है तुम्हारी, इसने तो मुझे परेशान करके रख दिया है!",
+          "मगर साक्षी को तो अपना कोलाज हर हाल में पूरा करना था। इसलिए मैंने भी हार मानने के बजाय तस्वीरें छाँटने का मोर्चा संभाल लिया। बड़ी मुश्किल से एक-एक करके चुनते हुए लगभग सौ तस्वीरें भेजीं। तब जाकर कहीं उसे तसल्ली हुई।",
+          "और सबसे दिलचस्प बात तो यह थी कि उस समय मुझे दूर-दूर तक इस बात का कोई अंदाज़ा नहीं था कि जिस लड़की को मैं आज इतने औपचारिक अंदाज़ में जवाब दे रहा हूँ, वही एक दिन मेरी ज़िंदगी में इतनी अहम जगह बना लेगी।",
+          "कहाँ मालूम था कि आज जो मुझे Sir कहकर बात कर रही है, कल वही मेरे सिर पर बैठने वाली है!"
+        ],
+        shayari: "“कुछ रिश्तों की शुरुआत तारीफ़ों से नहीं, एक हल्की सी ग़लतफ़हमी से होती है,\nजो पहली नज़र में भाया ही नहीं, एक दिन वही पूरी ज़िंदगी बन जाता है।”"
+      },
+      {
+        tag: "Chapter 02",
+        title: "तस्वीरों से शुरू हुई बातें, और बातों से बदलती एक पहचान",
+        paragraphs: [
+          "भाई के जन्मदिन के लिए कोलाज तैयार हो चुका था। साक्षी को जितनी तस्वीरें चाहिए थीं, आख़िरकार उसे मिल गई थीं। लेकिन शायद उन तस्वीरों को इकट्ठा करने के बहाने जो सिलसिला शुरू हुआ था, उसे वहीं ख़त्म नहीं होना था।",
+          "अब हमारे बीच मैसेज पर बातचीत होने लगी थी।",
+          "शुरुआत बिल्कुल सामान्य थी। कभी एक-दूसरे का हालचाल पूछ लेना, कभी हँसी-मज़ाक कर लेना, तो कभी यूँ ही किसी बात पर चर्चा कर लेना। धीरे-धीरे बातचीत में अपनापन आने लगा। अब सिर्फ़ औपचारिक मैसेज नहीं होते थे, बल्कि एक-दूसरे के खाने-पीने से लेकर दिनभर की छोटी-बड़ी बातों तक का ज़िक्र होने लगा था।",
+          "फिर बातों का दायरा थोड़ा और बढ़ा। हम एक-दूसरे के करियर और ज़िंदगी के बारे में बात करने लगे।",
+          "उस वक़्त मैं अपने करियर के एक मुश्किल दौर से गुज़र रहा था। ज़िंदगी में बहुत कुछ ऐसा था जिसे लेकर मैं ख़ुद भी परेशान था। न करियर में कोई ख़ास कामयाबी मिल रही थी और न ही भविष्य को लेकर कोई तस्वीर साफ़ नज़र आ रही थी।",
+          "लेकिन इन सबके बीच हमारी बातचीत लगातार बढ़ रही थी।",
+          "शायद साक्षी भी धीरे-धीरे मुझे समझने लगी थी। जिस लड़के को उसने कभी सिर्फ़ उसकी तस्वीर देखकर आँका था, अब उसे उसकी बातों में कुछ और दिखाई देने लगा था। उसे महसूस होने लगा था कि मैं दिल का साफ़ हूँ, सीधा-सादा हूँ, अपनी बातों में सच्चा हूँ और अपने रिश्तों को लेकर संजीदा भी।",
+          "उसकी नज़र में मेरी पहचान बदलने लगी थी।",
+          "जिसे कभी उसने मेरे रंग, रूप और टेढ़े-मेढ़े दाँतों से पहचाना था, अब वह मेरी बातों से मुझे जानने लगी थी।",
+          "और शायद यही वह समय था जब उसने पहली बार महसूस किया होगा कि किसी इंसान को समझने के लिए उसकी तस्वीर देखना काफ़ी नहीं होता, कभी-कभी उससे बातें करना भी ज़रूरी होता है।",
+          "मगर हमारी कहानी में एक और किरदार मौजूद था—पूजा।",
+          "मैं उस वक़्त पूजा के साथ रिश्ते में था। हमारा रिश्ता काफ़ी पुराना था और मैंने साक्षी को भी अपने इस रिश्ते के बारे में बता दिया था। मैं उससे अपनी निजी ज़िंदगी की बातें साझा करने लगा था, इसलिए पूजा का ज़िक्र भी कभी-कभी हमारी बातचीत में आ जाता था।",
+          "लेकिन जब भी मैं पूजा के बारे में बात करता, मुझे साक्षी के व्यवहार में थोड़ा बदलाव महसूस होता। ऐसा लगता जैसे वह उन बातों को सुनकर कुछ असहज हो जाती हो। जब मैं बताता कि पूजा के घरवाले उसके लिए लड़का तलाश रहे हैं और शायद हमारा रिश्ता कुछ ही दिनों का मेहमान है, तो साक्षी के चेहरे पर भले मैं कुछ न देख पाता, लेकिन उसकी बातों से कभी-कभी लगता कि इस ख़बर से उसे थोड़ी राहत मिलती है।",
+          "हालाँकि मैं उस वक़्त इन बातों का कोई मतलब नहीं निकाल पाया।",
+          "मुझे तो ख़ुद अपने भविष्य की चिंता सताए जा रही थी।",
+          "एक तरफ़ पूजा के साथ अपने रिश्ते का भविष्य धुँधला दिखाई दे रहा था और दूसरी तरफ़ करियर में भी कुछ ख़ास होता नज़र नहीं आ रहा था। मन में एक उदासी-सी रहने लगी थी। समझ नहीं आ रहा था कि आगे क्या होगा, ज़िंदगी किस तरफ़ जाएगी और आख़िर मेरा क्या होगा।",
+          "लेकिन शायद मुझे यह एहसास नहीं था कि इसी दौरान मेरी ज़िंदगी में एक नया अध्याय खुल रहा था।",
+          "एक ऐसा अध्याय, जिसकी शुरुआत मैंने जान-बूझकर नहीं की थी, लेकिन जिसके पन्ने धीरे-धीरे ख़ुद-ब-ख़ुद खुलते जा रहे थे।",
+          "अब एक समय ऐसा आने लगा था जब पूजा से ज़्यादा मेरी बातें साक्षी से होने लगी थीं। दिन का बड़ा हिस्सा उससे बातचीत में गुज़रने लगा था। हमारी दोस्ती काफ़ी गहरी हो चुकी थी।",
+          "लेकिन इस दोस्ती को लेकर मेरे मन में अभी तक कोई दूसरा ख़याल नहीं आया था।",
+          "फिर एक दिन कुछ ऐसा हुआ, जिसकी मुझे दूर-दूर तक उम्मीद नहीं थी।",
+          "साक्षी ने मुझसे इस बारे में सीधे बात करने के बजाय मेरे भाई के सामने ही अपने दिल की बात कह दी।",
+          "उसने मेरे भाई के सामने स्वीकार कर लिया कि वह मुझे पसंद करती है।",
+          "और इधर मैं इस बात से पूरी तरह अनजान था कि मेरे और साक्षी के बीच चल रही सामान्य-सी बातचीत को वह अपने दिल में कुछ और नाम दे चुकी है।",
+          "उसी दिन मेरे भाई ने मुझे अपने स्टडी रूम में ऊपर बुलाया।",
+          "मैं वहाँ पहुँचा तो भाई ने मुझसे पूछा—\n\"ये क्या चल रहा है तुम्हारा?\"",
+          "मैं कुछ समझ नहीं पाया। मैंने पूछा, \"क्या हुआ?\"",
+          "तब भाई ने जो बताया, उसे सुनकर मैं एक पल के लिए हैरान रह गया।",
+          "उसने कहा कि साक्षी और मैं एक-दूसरे को पसंद करते हैं।",
+          "मेरे लिए यह बिल्कुल अप्रत्याशित था। मैंने तुरंत कहा कि ऐसा कुछ भी नहीं है। मैंने तो कभी इस नज़रिए से सोचा तक नहीं था।",
+          "मैंने भाई को साफ़-साफ़ बताया कि उसे तो मालूम ही है कि मैं अभी पूजा के साथ रिश्ते में हूँ। फिर मैं किसी दूसरे रिश्ते के बारे में सोच भी कैसे सकता हूँ?",
+          "मेरे मन में एक बात बिल्कुल स्पष्ट थी—भले ही मुझे अपने और पूजा के रिश्ते का भविष्य नज़र नहीं आ रहा था, लेकिन जब तक वह मेरे साथ है, मैं उसका साथ नहीं छोड़ूँगा।",
+          "मैंने अपने लिए एक उसूल तय कर रखा था।",
+          "अगर पूजा को कभी मुझसे अलग होना होगा, तो वह ख़ुद अपना रास्ता चुन सकती है, लेकिन मैं अपनी तरफ़ से पहले क़दम पीछे नहीं हटाऊँगा। मैं एक रिश्ते में रहते हुए किसी दूसरे रिश्ते की शुरुआत नहीं करना चाहता था।",
+          "मैंने अपने भाई को अपनी यही सोच बताई और फिर वहाँ से नीचे आ गया।",
+          "इसके बाद भाई ने साक्षी से बात की और उसे बताया कि मैंने इस बात से इनकार कर दिया है। शायद यह सुनकर साक्षी को बुरा लगा होगा। जिस उम्मीद के साथ उसने अपने दिल की बात कही थी, उसे वहाँ से वैसा जवाब नहीं मिला था।",
+          "उसने भी फिर इस बात को वहीं ख़त्म कर दिया।",
+          "और इस तरह एक ऐसा अध्याय, जो शायद उसके दिल में कुछ उम्मीदें लेकर शुरू हुआ था, बिना किसी मंज़िल तक पहुँचे बंद हो गया।",
+          "हमारी बातचीत भी अब पहले जैसी नहीं रही। पहले जहाँ घंटों बातें हुआ करती थीं, अब उनमें कमी आने लगी थी।",
+          "न कोई शिकायत हुई, न कोई बड़ा झगड़ा, बस एक अनकही-सी दूरी आ गई थी।"
+        ],
+        shayari: "“बात शुरू हुई थी एक कोलाज के बहाने,\nसौ फ़ोटो माँग कर उसने ले लिए मेरे इम्तिहान पुराने।\nतब कहाँ पता था कि जो आज परेशान कर रही है,\nकल वही बन जाएगी मेरे हर दिन के मुस्कुराने के बहाने।”"
+      },
+      {
+        tag: "Chapter 03",
+        title: "जब किनारा नज़र नहीं आ रहा था, तब एक दोस्त साथ खड़ी थी",
+        paragraphs: [
+          "साक्षी के इज़हार और मेरे इनकार के बाद मैंने उससे थोड़ी दूरी बना ली थी।",
+          "दरअसल, उस समय मैं अपनी ज़िंदगी के ऐसे मोड़ पर खड़ा था जहाँ से मुझे अपने लिए कोई रास्ता, कोई मंज़िल या कोई किनारा नज़र नहीं आ रहा था। ऐसा लग रहा था जैसे ज़िंदगी की सारी परेशानियाँ एक साथ मेरे सामने आकर खड़ी हो गई हों।",
+          "एक तरफ़ मेरा दस साल पुराना रिश्ता था, जो अब हमेशा के लिए मुझसे दूर होने जा रहा था। मैं चाहकर भी उसे रोक नहीं सकता था। बस ख़ामोश खड़ा सब कुछ अपनी आँखों के सामने होते हुए देख रहा था। जिस रिश्ते को मैंने अपनी ज़िंदगी के दस साल दिए थे, अब उसे अपने से दूर जाते देखने के अलावा मेरे पास कोई रास्ता नहीं था।",
+          "और दूसरी तरफ़ एक नया रिश्ता मेरी ज़िंदगी में दस्तक देने को तैयार था, लेकिन मैं उसके लिए बिल्कुल तैयार नहीं था।",
+          "मेरे मन में एक डर भी था। मैं नहीं चाहता था कि आज जिस तरह मेरा दस साल पुराना रिश्ता एक ऐसे मोड़ पर आकर ख़त्म हो रहा है, कल को मेरा अगला रिश्ता भी किसी दिन इसी तरह बिखर जाए।",
+          "मैं किसी और को अपनी ज़िंदगी में लाकर उसके साथ भी वही सब नहीं दोहराना चाहता था।",
+          "आख़िरकार मैंने इन सब बातों से ख़ुद को थोड़ा अलग करने का फ़ैसला किया और अपना पूरा ध्यान अपने करियर पर लगाने का निश्चय किया।",
+          "मैंने स्टेनोग्राफ़ी की तैयारी दोबारा पूरी शिद्दत से शुरू कर दी। अब मेरी कोशिश बस यही थी कि किसी तरह अपने पैरों पर खड़ा हो सकूँ और अपनी ज़िंदगी को एक सही दिशा दे सकूँ।",
+          "ऐसा नहीं था कि साक्षी से बातचीत पूरी तरह बंद हो गई थी। कभी-कभी मैसेज पर बात हो जाती थी, लेकिन अब पहले जैसी बातें नहीं होती थीं। न वह बेफ़िक्र हँसी-मज़ाक़ रहा था, न एक-दूसरे को मज़ाक़ में परेशान करना और न ही पहले जैसा खुलापन।",
+          "शायद साक्षी भी अब यह समझ चुकी थी कि मोहित के दिल में अभी उसके लिए वैसी कोई जगह नहीं है।",
+          "इस तरह वक़्त गुज़रता रहा और साल आ गया 2022।",
+          "फ़रवरी 2022 में मेरा एक अहम इम्तिहान हुआ। परीक्षा अच्छी गई थी और मुझे उससे काफ़ी उम्मीदें थीं। परीक्षा के बाद एक बार फिर हमारी बातचीत का सिलसिला तेज़ होने लगा। मैं अपने रिज़ल्ट का इंतज़ार कर रहा था और साक्षी लगातार मेरा हौसला बढ़ाती रहती थी।",
+          "जब भी मन में किसी तरह की शंका आती, वह कहती कि सब अच्छा होगा, परेशान मत हो, हो जाएगा।",
+          "फिर आया 31 मई 2022।",
+          "वह तारीख़, जिसका मुझे बेसब्री से इंतज़ार था।",
+          "आख़िरकार रिज़ल्ट आ गया, लेकिन मेरा नाम मेरिट लिस्ट में नहीं था। मेरा नाम वेटिंग लिस्ट में आया था और वह भी 113वें नंबर पर।",
+          "यह देखकर मैं बुरी तरह निराश हो गया। जिस परीक्षा से मैंने इतनी उम्मीदें लगा रखी थीं, उसी में मेरा नाम इतनी पीछे की वेटिंग लिस्ट में था कि अब उसके क्लियर होने की उम्मीद भी लगभग न के बराबर लग रही थी।",
+          "ऐसा लगा जैसे मेरी सारी मेहनत और उम्मीदें एक ही पल में बिखर गई हों।",
+          "लेकिन इस बार भी साक्षी मेरे साथ थी।",
+          "वह मुझे समझाती रही कि सब अच्छा होगा, अभी कुछ ख़त्म नहीं हुआ है और मुझे हिम्मत नहीं हारनी चाहिए। उसकी बातों से मुझे थोड़ा हौसला मिलता और मैं ख़ुद को दोबारा संभालकर अगली परीक्षा की तैयारी में लग जाता।",
+          "शायद मुझे उस समय यह एहसास भी नहीं था कि साक्षी अब मेरे लिए सिर्फ़ एक सामान्य दोस्त नहीं रह गई थी।",
+          "हमारी दोस्ती अब एक अलग ही मुक़ाम पर पहुँच चुकी थी। वह एक ऐसी दोस्त बन गई थी जिसके सामने मैं अपने दिल की हर बात रख सकता था। ज़िंदगी में क्या चल रहा है, किस बात से परेशान हूँ, किस बात की ख़ुशी है या किस बात का डर है—मैं उससे सब कुछ साझा कर सकता था।",
+          "उसके सामने मुझे अपने शब्दों को तोलना नहीं पड़ता था। न यह सोचना पड़ता था कि वह मेरी बातों का क्या मतलब निकालेगी और न ही इस बात का डर रहता था कि वह मुझे जज करेगी।",
+          "वह मेरे लिए एक ऐसा इंसान बन चुकी थी जिसके साथ मैं बिना किसी झिझक के हर तरह की बातें कर सकता था।",
+          "और फिर एक दिन मेरी ज़िंदगी में एक और ख़बर आई।",
+          "एक मैसेज आया—पूजा का।",
+          "उसने बताया कि उसके घरवालों ने उसके लिए एक लड़का ढूँढ़ लिया है। उसे भी वह लड़का पसंद आ गया है और अगले महीने उसकी सगाई होने वाली है।",
+          "मैं जानता था कि यह दिन कभी न कभी आना ही था। मुझे इस बात का अंदाज़ा पहले से था और कहीं न कहीं मैंने ख़ुद को इसके लिए तैयार भी कर रखा था।",
+          "लेकिन शायद किसी बात के लिए ख़ुद को तैयार कर लेना और उस बात का सचमुच सामने आ जाना, दोनों अलग-अलग चीज़ें होती हैं।",
+          "जब वह ख़बर हक़ीक़त बनकर मेरे सामने आई, तो मैं भीतर तक टूट गया।",
+          "दस साल का साथ अब सचमुच अतीत बनने जा रहा था।",
+          "मैंने किसी को अपने मन की हालत का एहसास नहीं होने दिया। बाहर से सबके सामने हँसकर बात करता रहा, सामान्य रहने की कोशिश करता रहा, लेकिन भीतर एक अलग ही जंग चल रही थी।",
+          "और इस बार भी साक्षी मेरे साथ थी।",
+          "उसने मुझे उस दौर से बाहर निकलने में बहुत मदद की। वह मुझे समझाती, हौसला देती और बार-बार यह एहसास कराती कि अगर भगवान ने किसी को मेरी ज़िंदगी से दूर किया है, तो शायद उसने मेरे लिए उससे भी बेहतर किसी को सोच रखा होगा।",
+          "उसकी बातें मुझे धीरे-धीरे संभालने लगीं।",
+          "मैं नहीं जानता कि अगर उस समय साक्षी मेरे साथ न होती तो ख़ुद को दोबारा संभालने में मुझे कितना वक़्त लगता। लेकिन इतना ज़रूर जानता हूँ कि उसने उस मुश्किल दौर में मेरा बहुत साथ दिया।",
+          "और शायद यहीं से मैं उसके और क़रीब आने लगा।",
+          "अब मैं उसके साथ सिर्फ़ बातें नहीं करता था, बल्कि अपना वक़्त बिताने लगा था। उसकी मौजूदगी अच्छी लगने लगी थी। उसके साथ हँसना, अपनी परेशानियाँ साझा करना और उसकी बातें सुनना धीरे-धीरे मेरी दिनचर्या का हिस्सा बनता जा रहा था।",
+          "और इसी बीच, ज़िंदगी ने एक और ऐसा मोड़ लिया जिसकी मुझे उम्मीद तो थी, लेकिन यक़ीन नहीं था।",
+          "एक दिन मेरी वेटिंग लिस्ट क्लियर हो गई।",
+          "जिस परीक्षा के रिज़ल्ट ने मुझे 113वें नंबर पर लाकर निराश कर दिया था, उसी परीक्षा की वेटिंग लिस्ट से आख़िरकार मुझे सरकारी नौकरी मिल गई।",
+          "जिस उम्मीद को मैंने लगभग छोड़ दिया था, वह अचानक हक़ीक़त बनकर मेरे सामने खड़ी थी।",
+          "एक तरफ़ ज़िंदगी से एक पुराना रिश्ता जा चुका था, लेकिन दूसरी तरफ़ करियर की वह मंज़िल मिलने लगी थी जिसके लिए मैं लंबे समय से मेहनत कर रहा था।",
+          "और इन दोनों के बीच एक इंसान लगातार मेरे साथ खड़ा था—साक्षी।"
+        ],
+        shayari: "“एक ‘हेलो सर’ से शुरू हुई थी जो कहानी,\nजाने कब बन गई थी दिल की ज़ुबानी।\nमेरे उसूलों के आगे जब बात रुक गई,\nख़ामोशी के बीच एक प्यारी सी दोस्ती झुक गई।”"
+      },
+      {
+        tag: "Chapter 04",
+        title: "मेरी जीत की सबसे पहली ख़बरदार",
+        paragraphs: [
+          "ज़िंदगी ने आख़िरकार मुझे वह ख़ुशी दे ही दी थी, जिसका मैं लंबे समय से इंतज़ार कर रहा था। मेरी वेटिंग लिस्ट क्लियर हो चुकी थी और सरकारी नौकरी मिलने का रास्ता साफ़ हो गया था।",
+          "लेकिन घर में इस ख़बर को लेकर एक सख़्त हिदायत थी। घरवालों ने साफ़ कह दिया था कि जब तक नियुक्ति पत्र हाथ में नहीं आ जाता, तब तक इस बारे में किसी को कुछ नहीं बताना है।",
+          "मैंने उनकी बात तो मान ली थी, लेकिन एक इंसान ऐसा था जिससे यह ख़बर छिपाना मेरे लिए मुमकिन नहीं था।",
+          "वह थी साक्षी।",
+          "आख़िर मैं उससे यह बात कैसे छिपाता? जिस लड़की ने उस वक़्त मेरा साथ दिया था, जब मैं अपनी ज़िंदगी की सबसे मुश्किल परिस्थितियों में से गुज़र रहा था, जिस लड़की ने मुझे बार-बार हौसला दिया था और मेरे टूटते हुए आत्मविश्वास को संभाला था, अपनी ज़िंदगी की इतनी बड़ी ख़ुशी उससे कैसे छिपा सकता था?",
+          "मैंने उसे बताया—\n\"साक्षी, तेरा यार सरकारी हो गया!\"",
+          "और यक़ीन मानो, मेरी यह बात सुनकर जितनी ख़ुशी मुझे हुई होगी, उससे कहीं ज़्यादा ख़ुशी साक्षी को हुई थी।",
+          "उसकी ख़ुशी देखकर ऐसा लग रहा था जैसे नौकरी मुझे नहीं, उसे मिली हो। जैसे मेरी कामयाबी उसकी अपनी जीत हो। शायद यही किसी के अपने होने की सबसे ख़ूबसूरत पहचान होती है कि आपकी ख़ुशी में उसे अपनी ख़ुशी दिखाई देने लगे।",
+          "उस दिन मुझे एक बात और समझ आई कि कुछ ख़बरें सिर्फ़ बताई नहीं जातीं, बल्कि उन लोगों के साथ बाँटी जाती हैं जिनकी मौजूदगी ने उस ख़ुशी तक पहुँचने का सफ़र आसान बनाया हो।",
+          "इसके बाद तो जैसे हमारी दोस्ती का एक नया दौर शुरू हो गया।",
+          "अब मैं उसे अपनी ज़िंदगी की हर छोटी-बड़ी अपडेट देने लगा था। आज नौकरी के लिए कौन-से दस्तावेज़ तैयार किए, कल मेडिकल होना है, परसों नियुक्ति पत्र मिल सकता है—मैं उसे एक-एक बात बताता था।",
+          "मुझे कभी ऐसा महसूस ही नहीं हुआ कि मैं किसी दूसरे इंसान से अपनी बातें साझा कर रहा हूँ। ऐसा लगता था जैसे अपने ही किसी बेहद क़रीबी को दिनभर का हाल सुना रहा हूँ।",
+          "फिर मेरी नौकरी की औपचारिकताएँ पूरी हुईं और आख़िरकार मेरी जॉइनिंग भी हो गई।",
+          "नौकरी के लिए मुझे अपना घर छोड़कर एक दूसरे शहर जाना पड़ा। वह शहर मेरे घर से लगभग 200 किलोमीटर दूर था।",
+          "बचपन से ही मेरा स्वभाव थोड़ा अंतर्मुखी रहा है। मेरे ज़्यादा दोस्त नहीं बने और मैंने हमेशा अकेले रहना ही ज़्यादा पसंद किया। शायद यही वजह थी कि घरवाले भी इस बात को लेकर परेशान थे कि मैं इतने दूर, एक अनजान शहर में अकेले कैसे रह पाऊँगा।",
+          "सच कहूँ तो मैं ख़ुद भी इस बात को लेकर थोड़ा डरा हुआ था।",
+          "घर से दूर रहना, अपने सारे काम ख़ुद करना, खाने-पीने से लेकर रोज़मर्रा की ज़रूरतों तक हर चीज़ का ध्यान रखना—मेरे लिए यह सब बिल्कुल नया था।",
+          "लेकिन एक बार फिर साक्षी ने वह कर दिखाया जिसकी शायद उसे ख़ुद भी ख़बर नहीं थी।",
+          "वह मुझसे सैकड़ों किलोमीटर दूर थी, मगर उसने मुझे कभी उस दूरी का एहसास नहीं होने दिया।",
+          "अब हमारी बातचीत सिर्फ़ हालचाल पूछने तक सीमित नहीं थी। मैं उसे रोज़ अपने दिन की पूरी कहानी सुनाने लगा था।",
+          "आज ऑफिस में क्या हुआ, कितना काम था, दिन कैसा गुज़रा, खाने में क्या बना—यहाँ तक कि छोटी-से-छोटी बातें भी उससे साझा होने लगी थीं।",
+          "और साक्षी भी सिर्फ़ मेरी बातें सुनकर रह नहीं जाती थी। उसने मुझे अकेले रहना सिखाया।",
+          "बाज़ार से कौन-सा सामान लाना है, कमरे में रोज़मर्रा की ज़रूरत की कौन-कौन सी चीज़ें होनी चाहिए, घर में खाने-पीने का सामान कैसे व्यवस्थित रखना है, हर दिन बाहर का खाना ठीक नहीं होता, कभी ख़ुद भी कुछ बनाना चाहिए—वह मुझे छोटी-से-छोटी बातें समझाती रहती थी।",
+          "शायद किसी दूसरे इंसान के लिए ये सब बहुत मामूली बातें हों, लेकिन मेरे लिए ये बहुत मायने रखती थीं।",
+          "क्योंकि मैं पहली बार घर से इतनी दूर अकेला रह रहा था और एक ऐसी लड़की, जो ख़ुद मेरे साथ उस शहर में मौजूद नहीं थी, मेरी रोज़मर्रा की ज़िंदगी को आसान बना रही थी।",
+          "अगर साक्षी न होती, तो शायद इस नए शहर में मुझे एक अलग ही संघर्ष से गुज़रना पड़ता।",
+          "वक़्त इसी तरह गुज़रता रहा। हमारी बातें बढ़ती रहीं और हमारी दोस्ती पहले से कहीं ज़्यादा गहरी होती गई।",
+          "लेकिन अब साक्षी की तरफ़ से कुछ इशारे भी मिलने लगे थे।",
+          "वह कभी-कभी अपनी बातों में यह जताने की कोशिश करती कि वह मुझे पसंद करती है। उसके कुछ लफ़्ज़ों में, कुछ सवालों में और कभी-कभी उसके मज़ाक़ में भी उसके दिल की बात छिपी होती थी।",
+          "और मैं?",
+          "मैं उन इशारों को समझकर भी अनजान बनने का अभिनय करता रहा।",
+          "मुझे पता था कि वह क्या कहना चाहती है, लेकिन मैं उस बात को स्वीकार करने से बचता रहा।",
+          "शायद इसकी वजह साक्षी नहीं, बल्कि मेरा अपना अतीत था।",
+          "मैं पहले ही एक दस साल पुराने रिश्ते को टूटते देख चुका था। मैं जानता था कि किसी को अपनी ज़िंदगी में जगह देना और फिर उसे खो देना कितना तकलीफ़देह होता है।",
+          "मुझे डर था कि कहीं इतिहास ख़ुद को दोबारा न दोहरा दे। कहीं मैं फिर से किसी को अपना बनाकर एक दिन अकेला न रह जाऊँ।",
+          "इसी डर के कारण मैं हर बार साक्षी को समझाने की कोशिश करता कि उसे मुझसे भी बेहतर लड़के मिल जाएँगे। मैं उसे कहता कि उसे किसी अच्छे इंसान की तलाश करनी चाहिए, उसे परेशान होने की ज़रूरत नहीं है।",
+          "लेकिन सच तो यह था कि इन बातों के पीछे मेरी एक और कोशिश छिपी थी।",
+          "मैं उसे अपने दिल से ख़ुद को निकालने के लिए समझा रहा था।",
+          "मैं चाहता था कि वह मेरी तरफ़ से उम्मीद रखना छोड़ दे, ताकि भविष्य में उसे मुझसे कोई शिकायत न रहे। शायद मैं उसे अपने से दूर रखकर ख़ुद को भी उस संभावित दर्द से बचाना चाहता था, जिसका सामना करने की हिम्मत अभी मुझमें नहीं थी।"
+        ],
+        shayari: "“जब टूटा था मैं अंदर से, कोई साथ न दे पाया,\nतब तू एक दोस्त बन कर मेरे पास चला आया।\nअँधेरी रातों में जब कोई राह न सूझी,\nतेरी बातों ने हर बार एक नई सुबह दिखाई।\nऔर किस्मत ने भी क्या खेल रचाया आखिर में,\nतेरे साथ ने मेरी वेटिंग लिस्ट भी क्लियर करवाई।”"
+      },
+      {
+        tag: "Chapter 05",
+        title: "और उस दिन मैंने कह दिया, “मुझसे करनी है?”",
+        paragraphs: [
+          "साक्षी की तरफ़ से मिलने वाले इशारे अब मेरे लिए अनजाने नहीं रह गए थे। मैं जानता था कि वह मुझे पसंद करती है। वह हर मुमकिन कोशिश कर रही थी कि मैं भी अपने दिल की बात स्वीकार कर लूँ। लेकिन मैं जानकर भी अनजान बना हुआ था।",
+          "एक दिन बातों-बातों में मैंने उससे पूछ लिया कि क्या उसके घरवाले इंटरकास्ट मैरिज के लिए कभी राज़ी होंगे?",
+          "उसका जवाब था—नहीं।",
+          "बस, इतना सुनना था कि मैंने अपने मन में एक बार फिर अपने फ़ैसले पर मुहर लगा दी।",
+          "मैंने ख़ुद को समझाया—“नहीं मोहित, इस बार अपने क़दम पीछे ही रख। अगर फिर से किसी के प्यार में पड़ गया और इस बार भी लड़की के घरवाले नहीं माने, तो तेरी नैया एक बार फिर बीच मझधार में डूबती-उतराती रह जाएगी।”",
+          "पिछले अनुभवों ने मुझे इतना डरा दिया था कि मैं किसी नए रिश्ते की शुरुआत करने से पहले ही उसका अंजाम सोचने लगा था। इसलिए मैंने अपने दिल को समझाया और दोस्ती की उसी राह पर चलता रहा।",
+          "वक़्त गुज़रता रहा। साक्षी अपनी तरफ़ से कोशिश करती रही और मैं अपने दिल की बात को दबाकर बैठा रहा।",
+          "फिर एक दिन कुछ ऐसा हुआ, जिसने मेरी ज़िंदगी की दिशा बदल दी।",
+          "मैं छुट्टी पर घर आया हुआ था। दिन के क़रीब ग्यारह बजे का वक़्त था। साक्षी और मेरी मैसेज पर बात हो रही थी। बातों-बातों में चर्चा शादी तक पहुँच गई—कब करनी है, किससे करनी है और भविष्य को लेकर क्या सोचा है?",
+          "मैं काफ़ी समय से महसूस कर रहा था कि साक्षी के दिल में मेरे लिए कुछ ख़ास है, लेकिन उस दिन उसकी बातें कुछ ज़्यादा ही भावुक थीं। उसने कहा कि उसका किसी से भी शादी करने का मन नहीं है।",
+          "उसकी यह बात पढ़कर मैं ख़ामोश हो गया।",
+          "मैंने अपना फ़ोन एक तरफ़ रखा और दो मिनट के लिए आँखें बंद कर लीं।",
+          "मेरी आदत रही है कि जब भी ज़िंदगी में कोई उलझन आती है, तो मैं मंदिर में माता रानी के सामने जाकर बैठ जाता हूँ। उनसे अपने मन की हर बात कहता हूँ और पूछता हूँ कि अब क्या करूँ।",
+          "उस दिन भी मैं अपने बिस्तर पर बैठा था और मेरे ठीक सामने घर का मंदिर था। माता रानी की मूर्ति मेरी तरफ़ ही थी।",
+          "मैंने फ़ोन रखकर मन ही मन उनसे पूछा—\n“माता रानी, आप ही बताओ, अब क्या करूँ? हाँ कर दूँ साक्षी को? अगर मैं आगे बढ़ गया, तो आप सब संभाल लोगे न?”",
+          "उस पल मेरे मन में एक अजीब-सा विश्वास जागा। ऐसा लगा मानो माता रानी कह रही हों—“तू आगे बढ़, मैं तेरे साथ हूँ।”",
+          "और बस, मुझे शायद इसी एहसास का इंतज़ार था।",
+          "मैंने फ़ोन उठाया और साक्षी को मैसेज कर दिया—\n“मुझसे करनी है?”",
+          "साक्षी ने पूछा—“क्या?”",
+          "मैंने जवाब दिया—“शादी।”",
+          "वह शायद समझ नहीं पा रही थी कि मैं क्या कहना चाह रहा हूँ। उसने पूछा—“क्या मतलब?”",
+          "और फिर मैंने सीधे-सीधे पूछ लिया—\n“मुझसे करनी है शादी?”",
+          "उसका जवाब आया—“ये मज़ाक है न?”",
+          "मैंने कहा—“साक्षी, मुझे बस हाँ या ना में जवाब चाहिए। मुझसे शादी करनी है या नहीं?”",
+          "कुछ पल बाद उसका जवाब आया—\n“हाँ, करनी है।”",
+          "और फिर मैंने भी कह दिया—\n“बस, फिर मुझसे ही होगी। अब टेंशन मत ले।”",
+          "इतना सुनते ही साक्षी रोने लगी।",
+          "वह आँसू शायद किसी एक पल के नहीं थे। उनमें न जाने कितने दिनों का इंतज़ार था, कितनी उम्मीदें थीं और कितनी बार टूटते-टूटते बचा हुआ उसका दिल था। ऐसा लग रहा था मानो उसकी कोई बरसों पुरानी मन्नत पूरी हो गई हो, या जैसे कोई बहुत अपना, जो जाने कब से बिछड़ा हुआ था, आख़िरकार वापस मिल गया हो।",
+          "और सच कहूँ तो उस पल मेरा मन भी बहुत हल्का हो गया था।",
+          "कई दिनों से जिस बात को लेकर मैं ख़ुद से लड़ रहा था, आज उसका जवाब मैंने दे दिया था। पहली बार मैंने अपने डर से ज़्यादा अपने दिल की बात सुनी थी। मैंने तय कर लिया था कि अब जो भी होगा, देखा जाएगा। मुश्किलें आएँगी तो मिलकर उनका सामना करेंगे, लेकिन इस बार मैं पीछे नहीं हटूँगा।",
+          "शायद तब तक मैं यह समझ चुका था कि साक्षी जैसी लड़की बार-बार ज़िंदगी में नहीं आती। वह सिर्फ़ मुझे पसंद नहीं करती थी, उसने मेरे बुरे वक़्त में मेरा साथ दिया था, मेरी ख़ामोशी समझी थी, मेरी परेशानियों में मेरा हौसला बनी थी।",
+          "और मुझे वह बात भी याद थी, जो कभी साक्षी ने मुझसे कही थी—\nजब भगवान ने पूजा को मेरी ज़िंदगी से दूर किया है, तो शायद वह उससे भी बेहतर किसी को मेरी ज़िंदगी में भेजेंगे।",
+          "उस दिन मुझे लगा कि भगवान ने अपनी बात सच कर दी थी।",
+          "उन्होंने मेरी ज़िंदगी में किसी और को नहीं, साक्षी को भेजा था।"
+        ],
+        shayari: "“खुशी में तेरी अपनी ही जीत उसने मानी थी,\nअजनबी शहर में हर राह उसी ने जानी थी।\nसमझता था मैं सब इशारे तेरे दिल के,\nपर टूटे दिल के डर से मैंने हर बात अनजानी थी।”"
+      },
+      {
+        tag: "Chapter 06",
+        title: "फ़ासले मिटे और पहली बार तुम सामने थी",
+        paragraphs: [
+          "उस दिन के बाद हमारी बातों के मायने ही बदल गए थे।",
+          "अब हम सिर्फ़ एक-दूसरे से बातें नहीं करते थे, बल्कि एक-दूसरे की परवाह करने लगे थे। दूर रहकर भी एक-दूसरे के क़रीब होने का एहसास होने लगा था। हमारी बातें बढ़ने लगी थीं, प्यार बढ़ने लगा था और अब हम अपनी ज़िंदगी की छोटी-से-छोटी बात भी एक-दूसरे से साझा करने लगे थे।",
+          "मेरे दिन की शुरुआत भी अब साक्षी से होती थी और दिन का अंत भी उसी पर आकर होता था।",
+          "रोज़ ऑफ़िस जाने से पहले तैयार होकर मैं उसे अपनी तस्वीर भेजता। लंच टाइम में उसे फ़ोन करके बताता कि आज मैंने क्या खाया और कहाँ खाया। शाम को ऑफ़िस से वापस आकर फिर अपनी तस्वीर भेजता। वह मुझसे पूछती कि दिन कैसा रहा और मैं उसे बताता कि दिन अच्छा गुज़रा या कभी-कभी बहुत ख़राब।",
+          "लेकिन एक बात ज़रूर थी—अगर दिन ख़राब भी गया होता, तो उससे बात करके वह थोड़ा और अच्छा बन जाता था।",
+          "धीरे-धीरे वह मेरी रोज़मर्रा की ज़िंदगी का ऐसा हिस्सा बन गई थी, जिसके बिना दिन अधूरा-सा लगने लगा था।",
+          "वक़्त के साथ हमारा प्यार और गहरा होता गया। और फिर एक दिन हमने तय किया कि अब सिर्फ़ फ़ोन पर एक-दूसरे को महसूस करना काफ़ी नहीं है, हमें मिलना चाहिए।",
+          "आख़िरकार हमारी पहली मुलाक़ात का प्लान बन गया।",
+          "तय हुआ कि शनिवार को चंडीगढ़ में मिलेंगे। साक्षी नवांशहर से चंडीगढ़ आएगी और मैं अपना एग्ज़ाम देने के बाद उससे मिलने पहुँचूँगा।",
+          "दिन था 16 December 2023।",
+          "वह दिन मेरे लिए कितना ख़ास होने वाला था, इसका अंदाज़ा शायद मुझे ख़ुद भी नहीं था।",
+          "उससे मिलने की ख़ुशी और बेचैनी इतनी ज़्यादा थी कि एग्ज़ाम देते वक़्त मेरा ध्यान भी ठीक से एग्ज़ाम में नहीं लग रहा था। मुझे बस जल्दी-से-जल्दी वहाँ से निकलकर साक्षी के पास पहुँचना था। हाल यह था कि मैं कुछ जवाब टिक करके ही एग्ज़ाम से बाहर आ गया। उस वक़्त मेरे लिए एग्ज़ाम से कहीं ज़्यादा ज़रूरी वह मुलाक़ात थी, जिसका मैं न जाने कब से इंतज़ार कर रहा था।",
+          "आख़िर वह वक़्त आ ही गया।",
+          "दोपहर के क़रीब साढ़े बारह से एक बजे के बीच मैं कार लेकर उसकी बताई हुई लोकेशन पर पहुँच गया।",
+          "लेकिन शायद उस दिन क़िस्मत भी हमारे साथ थोड़ा मज़ाक़ करने के मूड में थी।",
+          "जिस बिल्डिंग के सामने साक्षी खड़ी थी, मैं उसी बिल्डिंग की पिछली तरफ़ उसे ढूँढ़ रहा था। हम दोनों एक ही जगह पर पहुँच चुके थे, लेकिन फिर भी एक-दूसरे को देख नहीं पा रहे थे।",
+          "फ़ोन पर हम एक-दूसरे को रास्ता समझा रहे थे। दोनों की बताई हुई लोकेशन एक ही थी, फिर भी आमने-सामने नहीं हो पा रहे थे।",
+          "तभी मेरी नज़र थोड़ी दूर खड़ी एक लड़की पर पड़ी। उसने काली जींस और ऊपर कोट जैसा कुछ पहना हुआ था।",
+          "मैंने उससे पूछा कि क्या उसने यही कपड़े पहने हैं?",
+          "उसने हाँ कहा।",
+          "मैंने बताया कि मैं बिल्डिंग की पिछली तरफ़ खड़ा हूँ और उसे पीछे देखने के लिए कहा।",
+          "फिर साक्षी ने मुझे देखा।",
+          "और अगले ही पल वह मेरी तरफ़ दौड़ती हुई आई।",
+          "वह मेरे पास पहुँची और बिना कुछ सोचे-समझे मुझसे लिपट गई। मैंने भी उसे अपनी बाँहों में भर लिया।",
+          "कुछ पाँच-छह सेकंड के लिए हम दोनों जैसे सब कुछ भूल गए थे—न सड़क का ख़्याल था, न आसपास खड़े लोगों का और न ही इस बात का कि हम कहाँ खड़े हैं।",
+          "बस हम दोनों थे।",
+          "वह हमारी पहली आमने-सामने की मुलाक़ात थी। पहली बार हम एक-दूसरे को सिर्फ़ तस्वीरों में नहीं, बल्कि अपने सामने देख रहे थे। पहली बार एक-दूसरे को गले लगाया था। पहली बार उस एहसास को महसूस किया था, जिसे इतने समय से दूर रहकर अपने-अपने तरीक़े से जी रहे थे।",
+          "साक्षी उस दिन अपनी एक कज़िन के साथ आई थी, जो चंडीगढ़ में ही रहती थी। लेकिन मेरे मन में तो उस दिन को लेकर कुछ और ही ख़्वाहिश थी। मैंने साक्षी से कहा कि आज का दिन हमारा है, इसलिए अपनी कज़िन को बता दो कि वह आज मेरे साथ जा रही है।",
+          "इसके बाद मैंने उसे कार में बिठाया और पूरा चंडीगढ़ घुमाने निकल पड़ा।",
+          "उस दिन न जाने कितनी बातें हुईं। मैं उसे देखता रहा, उससे बातें करता रहा और जी भरकर उसके साथ वक़्त बिताता रहा। हम खाने-पीने भी गए। ऐसा लग रहा था जैसे वक़्त ने उस दिन हमारे लिए अपनी रफ़्तार थोड़ी तेज़ कर दी हो। पता ही नहीं चला कि दिन कब गुज़र गया।",
+          "उस दिन मैंने साक्षी को एक पर्स भी गिफ़्ट किया।",
+          "शाम कब हो गई, मुलाक़ात कब ख़त्म होने लगी, कुछ समझ ही नहीं आया। लेकिन एक बात मुझे ज़रूर समझ आ गई थी—यह लड़की अब सिर्फ़ मेरी ज़िंदगी का हिस्सा नहीं है, मैं इसे अपनी पूरी ज़िंदगी का हिस्सा बनाना चाहता हूँ।",
+          "पहली मुलाक़ात के बाद मैं इस बात को लेकर काफ़ी हद तक निश्चित हो चुका था कि अब जब भी मौक़ा मिलेगा, मैं साक्षी को अपने घरवालों से मिलवाऊँगा। मैं उस मौक़े का इंतज़ार नहीं करना चाहता था, बल्कि ख़ुद उसकी तलाश में था।"
+        ],
+        shayari: "“डर के साये से निकल कर जब मैंने हाथ बढ़ाया,\nएक ‘हाँ’ ने जैसे सारा जहाँ मेरे नाम कर आया।\nआँखों में जो आँसू थे, वो ग़म के नहीं थे यार,\nबरसों की दुआओं ने आज अपना रंग दिखाया।”"
+      },
+      {
+        tag: "Chapter 07",
+        title: "मेरी माँ की होने वाली बहू",
+        paragraphs: [
+          "मम्मी को साक्षी के बारे में बताने से पहले एक ज़रूरी इंसान को बताना अभी बाक़ी था—मेरा भाई।",
+          "आख़िर साक्षी की पहचान पहले मेरे भाई की दोस्त के रूप में ही हुई थी। मुझसे उसकी मुलाक़ात तो बाद में हुई थी। इसलिए मुझे लगा कि उसे हमारे रिश्ते के बारे में बताना ज़रूरी है।",
+          "मैंने भाई को बताया कि हम दोनों एक-दूसरे को पसंद करते हैं और शादी करना चाहते हैं।",
+          "भाई ने हमारी भावनाओं को समझा। उसने न कोई सवाल उठाया और न ही कोई परेशानी खड़ी की। बस इतना कहा कि अगर तुम दोनों एक-दूसरे के साथ ख़ुश हो, तो मुझे कोई दिक़्क़त नहीं है।",
+          "उसकी यह बात सुनकर मुझे अच्छा लगा। अब मेरे परिवार का एक और अहम इंसान हमारे रिश्ते के बारे में जान चुका था और हमारे साथ था।",
+          "दिन था 11 अप्रैल 2024—मेरा जन्मदिन।",
+          "मम्मी अक्सर मुझसे पूछा करती थीं कि अगर मेरी ज़िंदगी में कोई लड़की है, तो मैं उन्हें बता दूँ। लेकिन मैं हर बार यही कहकर बात टाल देता था कि ऐसी कोई बात नहीं है।",
+          "उस दिन भी मम्मी ने वही सवाल किया। उन्हें शायद पहले से ही उम्मीद थी कि मेरा जवाब हर बार की तरह इस बार भी ना ही होगा।",
+          "लेकिन इस बार मैंने कुछ अलग कहा—\n“बता दूँ?”",
+          "मम्मी एक पल के लिए चौंक गईं। उनके लिए यह जवाब किसी ख़ुशख़बरी से कम नहीं था।",
+          "उन्होंने पूछा कि क्या सच में कोई है?",
+          "और जब उन्हें पता चला कि मैं सचमुच किसी को पसंद करता हूँ, तो उनकी ख़ुशी देखने लायक थी।",
+          "मैंने उन्हें साक्षी की तस्वीर दिखाई और कहा—\n“ये है आपकी बहू।”",
+          "मम्मी ने साक्षी की तस्वीर देखते ही उसे पसंद कर लिया। उसकी आँखें थोड़ी छोटी थीं, बिल्कुल पहाड़ी लोगों जैसी। मम्मी ने तस्वीर देखकर पूछा कि क्या वह पहाड़ी है?",
+          "मैंने बताया कि नहीं, वह पंजाबी है।",
+          "मम्मी ने कहा कि बहुत सुंदर है, बहुत सुंदर है।",
+          "मुझे उनकी यह प्रतिक्रिया देखकर बहुत अच्छा लगा। जिस लड़की को मैं अपनी ज़िंदगी में लाना चाहता था, उसे मेरी माँ ने पहली ही तस्वीर में पसंद कर लिया था।",
+          "अब बारी थी साक्षी को यह ख़ुशख़बरी देने की।",
+          "मैंने उसे फ़ोन किया और पूछा—\n“साक्षी, Are you ready?”",
+          "उसने पूछा—“किसलिए?”",
+          "मैंने कहा—\n“अपनी होने वाली सासू माँ से वीडियो कॉल करने के लिए?”",
+          "यह सुनकर वह हैरान रह गई। उसका पहला सवाल था—“Whatttt! ये कब हुआ?”",
+          "मैंने बताया कि मैंने मम्मी को उसके बारे में बता दिया है और उसकी तस्वीर भी दिखा दी है।",
+          "अब साक्षी की उत्सुकता का तो ठिकाना ही नहीं था। वह मुझसे लगातार पूछने लगी कि अच्छा, बताओ तो सही, मैं कैसी लगी? उन्होंने क्या पूछा? क्या कहा? उन्हें मैं पसंद आई या नहीं?",
+          "उसके इतने सारे सवालों का एक-एक करके जवाब देने के बजाय मैंने एक अलग ही तरीक़ा निकाला।",
+          "मम्मी उस वक़्त किचन में काम कर रही थीं। मैंने उनका वीडियो बनाना शुरू किया और उनसे कहा कि मम्मी, वीडियो बन रही है, आप अपनी होने वाली बहू के लिए कुछ कहना चाहेंगी?",
+          "मम्मी ने बड़े प्यार से कहा—\n“बहुत सुंदर है। मज़ा आ गया। बस अब पीछे नहीं हटना।”",
+          "यह सुनकर मेरे चेहरे पर भी मुस्कान आ गई होगी। क्योंकि अब मुझे सिर्फ़ साक्षी की पसंद का भरोसा नहीं था, माँ की पसंद भी मेरे साथ थी।",
+          "मैंने साक्षी से पूछा कि क्या वीडियो कॉल करवा दूँ?",
+          "लेकिन वह अभी भी इस सबके अचानक हो जाने से थोड़ी हैरान थी। उसने कहा कि उसे थोड़ा तैयार होने दो, वह अभी भी सदमे में है।",
+          "इसलिए तय हुआ कि वीडियो कॉल अगले दिन करेंगे।",
+          "और फिर अगले दिन वह पल भी आ गया।",
+          "साक्षी सूट पहनकर बैठी थी। मैंने आख़िरकार मम्मी और साक्षी की वीडियो कॉल करवा दी। दोनों ने ख़ूब बातें कीं। मैं उनकी बातचीत सुन रहा था और मन ही मन ख़ुश हो रहा था।",
+          "उनकी बातें सुनकर मुझे एक बात का पूरा यक़ीन हो गया था—\nमैंने अपनी माँ के लिए बहू चुनने में कोई ग़लत पसंद नहीं की थी। यह तो मेरी A1 चॉइस थी।",
+          "उस वीडियो कॉल के बाद एक और ख़ूबसूरत बदलाव आया।",
+          "साक्षी अब सिर्फ़ मेरी पसंद या मेरी होने वाली जीवनसंगिनी नहीं रह गई थी। वह हमारे परिवार का एक अहम हिस्सा बन चुकी थी।",
+          "वह हमारे घर की बातों में शामिल होने लगी। घर में कोई ऐसी बात होती जो हम सबके लिए मायने रखती, तो मैं साक्षी को भी उसमें शामिल करता। मेरी कोशिश रहती कि वह दूर रहकर भी ख़ुद को हमारे घर से जुड़ा हुआ महसूस करे।",
+          "इसी दौरान हमारे घर का रेनोवेशन हुआ। उस वक़्त भी मैंने इस बात का ख़ास ध्यान रखा कि जिस फ़्लोर पर शादी के बाद हम दोनों को रहना था, वहाँ साक्षी की पसंद को प्राथमिकता मिले। पेंट से लेकर टाइल्स तक, चीज़ें उसकी पसंद के हिसाब से लगवाई गईं।",
+          "यानी वह मुझसे दूर रहते हुए भी मेरे घर में मौजूद थी। हमारे घर के फ़ैसलों में, हमारी छोटी-बड़ी बातों में और आने वाले कल की तैयारियों में।",
+          "और एक बात जिसने मुझे सबसे ज़्यादा ख़ुशी दी, वह थी साक्षी और मम्मी की बॉन्डिंग।",
+          "उन दोनों के बीच इतनी अच्छी बन गई थी कि कई बार मुझे लगता था कि उनकी आपस की बॉन्डिंग तो मेरी और साक्षी की बॉन्डिंग से भी ज़्यादा अच्छी है।",
+          "मैंने साक्षी को सिर्फ़ अपनी ज़िंदगी में जगह नहीं दी थी, बल्कि अपने घर में भी उसे परिवार के सदस्य की तरह शामिल कर लिया था।",
+          "अब तक मैं उसके साथ अपने घर की सदस्यता बाँट चुका था। लेकिन कहानी का एक और अहम पड़ाव बाक़ी था।",
+          "अब बारी थी उसके घर का सदस्य बनने की।"
+        ],
+        shayari: "“मंज़िल सामने थी, बस एक मोड़ का फ़ासला था,\nदिलों की धड़कनों में बेक़रारी का सिलसिला था।\nभूल गए हम दुनिया को उस एक पल के लिए,\nजब पहली बार तूने मुझे अपनी बाहों में भरा था।”"
+      },
+      {
+        tag: "Chapter 08",
+        title: "तुम्हारे शहर में बिताए छह महीने",
+        paragraphs: [
+          "अब तक मैं साक्षी को अपने परिवार से मिलवा चुका था। वह मेरे घर की बातों में शामिल होने लगी थी और मेरे परिवार के साथ उसका रिश्ता भी गहरा होता जा रहा था।",
+          "अब हमारी अगली मंज़िल थी—उसका परिवार।",
+          "हमने तय किया कि जिस तरह मैंने अपने घर में सबको हमारे बारे में बता दिया था, उसी तरह साक्षी भी अपने घरवालों को बताएगी कि उसे कोई लड़का पसंद है और वह मुझसे उन्हें मिलवाएगी।",
+          "लेकिन एक बात थी, जिसे मैं अब पहले से कहीं बेहतर समझने लगा था।",
+          "हमारे समाज में एक लड़के के लिए अपने घरवालों को अपनी प्रेमिका के बारे में बताना जितना आसान हो सकता है, एक लड़की के लिए अपने घर में यह कहना कि वह किसी को पसंद करती है, कई बार उससे कहीं ज़्यादा मुश्किल होता है।",
+          "ऊपर से हमारा मामला भी साधारण नहीं था। मैं खत्री था और साक्षी ब्राह्मण। हमारे यहाँ प्रेम विवाह को बहुत सहजता से स्वीकार नहीं किया जाता, और अंतरजातीय विवाह की बात तो और भी मुश्किल थी।",
+          "शायद यही वह मोड़ था, जहाँ आगे चलकर हमारी कहानी की सबसे बड़ी उलझन खड़ी होने वाली थी।",
+          "साक्षी अपने घर में सही मौक़े की तलाश करने लगी। उसके लिए कोई रिश्ता आता, तो वह तुरंत मना कर देती। वह किसी और के साथ अपनी ज़िंदगी की कल्पना ही नहीं कर पा रही थी। लेकिन घरवालों को यह बताने का कोई सही मौक़ा नहीं मिल रहा था कि उसकी ज़िंदगी में पहले से कोई है।",
+          "इस बीच हम दोनों की हालत भी कुछ अजीब थी।",
+          "एक-दूसरे से मिलने के लिए तरसते थे, लेकिन मिलें तो कैसे?",
+          "साक्षी नवांशहर में रहती थी और मेरी नौकरी कपूरथला में थी। मैं सिर्फ़ वीकेंड पर घर जा पाता था। दूरियाँ पहले भी थीं, लेकिन अब जब हम एक-दूसरे को अपना मान चुके थे, तो वही दूरियाँ और ज़्यादा महसूस होने लगी थीं।",
+          "साक्षी कई बार परेशान हो जाती। उसे इस बात का गिल्ट भी रहता कि वह मुझे अपने परिवार से नहीं मिलवा पा रही और न ही मुझे अपने घर का हिस्सा बना पा रही है।",
+          "मैं उसे समझाता कि कोई बात नहीं, हर चीज़ का अपना एक वक़्त होता है। जो होना होगा, सही वक़्त पर हो जाएगा। हमें बस एक-दूसरे का साथ नहीं छोड़ना है।",
+          "और फिर, इसी बीच हमारी ज़िंदगी में एक ऐसा मौक़ा आया, जो किसी लॉटरी से कम नहीं था।",
+          "साक्षी ने अपने घरवालों से कहा कि वह प्रतियोगी परीक्षाओं की तैयारी के लिए चंडीगढ़ जाना चाहती है। वहाँ कोचिंग लेगी और कुछ समय वहीं रहकर अपनी पढ़ाई करेगी।",
+          "हमारे लिए यह किसी सपने के सच होने जैसा था।",
+          "किसी तरह साक्षी ने घरवालों को राज़ी किया और वे भी तैयार हो गए। जून 2024 में साक्षी चंडीगढ़ आ गई।",
+          "उसका चंडीगढ़ आना मेरे लिए किसी ख़्वाब के सच होने से कम नहीं था। अब वह पहले की तरह सैकड़ों किलोमीटर दूर नहीं थी। अब हमारे बीच की दूरी इतनी कम हो गई थी कि हम वीकेंड पर मिल सकते थे।",
+          "हमने एक शेड्यूल बनाया। साक्षी अपनी पढ़ाई पूरी मेहनत से करेगी, क्योंकि उसके घरवालों ने बहुत भरोसे से उसे चंडीगढ़ भेजा था। हम उनके उस भरोसे को कभी टूटने नहीं देंगे। और फिर वीकेंड पर हम एक-दूसरे से मिलेंगे।",
+          "अगले छह महीने कुछ इसी तरह गुज़रे।",
+          "हर वीकेंड मैं साक्षी से मिलने चंडीगढ़ जाया करता था। उन मुलाक़ातों में कितनी ख़ुशी थी, उसे शब्दों में बयान करना आसान नहीं है। इतने समय तक दूर रहने के बाद अब हम एक-दूसरे के साथ कुछ वक़्त बिता पा रहे थे।",
+          "एक बार तो मैं मम्मी को भी साक्षी से मिलवाने एलांते मॉल ले गया। वहीं मम्मी और साक्षी पहली बार आमने-सामने मिले।",
+          "मेरे लिए वह पल भी बहुत ख़ास था। जिस लड़की को मैं अपनी ज़िंदगी में लाना चाहता था, वह अब मेरे साथ-साथ मेरी माँ के साथ भी वक़्त बिता रही थी।",
+          "ज़िंदगी अच्छी चल रही थी। सब कुछ वैसा ही लग रहा था, जैसा हमने चाहा था। मैं बहुत ख़ुश था।",
+          "लेकिन कहते हैं न, हर चीज़ का एक वक़्त होता है।",
+          "आख़िरकार साक्षी के चंडीगढ़ से वापस जाने का वक़्त भी आ गया।",
+          "और मेरे लिए वह मुलाक़ात आज तक की सबसे मुश्किल मुलाक़ातों में से एक थी।",
+          "उस दिन मैं सारा वक़्त साक्षी के साथ रहा। न उसका मन मुझे छोड़कर जाने का था और न मेरा उसे जाने देने का। हम दोनों जानते थे कि अब उसे वापस अपने घर जाना होगा, लेकिन दिल इस बात को मानने के लिए तैयार नहीं था।",
+          "मैं ख़ुद भी उसे रोकना चाहता था, लेकिन अपनी भावनाओं को छिपाकर उसे हौसला देता रहा।",
+          "मैंने उसे समझाया कि बस थोड़े वक़्त की बात है। आख़िरकार हमें हमेशा के लिए एक होना ही है।",
+          "लेकिन कभी-कभी इंसान दूसरों को जितनी आसानी से हिम्मत दे देता है, ख़ुद को उतनी आसानी से नहीं दे पाता।",
+          "जब मैं उसे अलविदा कहकर वापस लौटने लगा, तो हर क़दम के साथ ऐसा लग रहा था जैसे अपनी ख़ुशियों से दूर जा रहा हूँ। वह मेरे सामने थी, फिर धीरे-धीरे मुझसे दूर होती जा रही थी।",
+          "और फिर साक्षी वापस अपने घर चली गई।",
+          "छह महीने का वह साथ ख़त्म हो गया था।\nलेकिन उन छह महीनों ने हमें एक-दूसरे की ज़िंदगी में और गहराई से शामिल कर दिया था। अब हम सिर्फ़ मिलने के लिए नहीं तरसते थे, बल्कि एक साथ बिताए उन पलों को याद करके आगे के दिनों का इंतज़ार करते थे।"
+        ],
+        shayari: "“शहर की गलियों में जब साथ हम घूमे थे,\nएक पर्स के बहाने कितने ख़्वाब बुने थे।\nमम्मी की मुस्कान ने जब ‘A1’ कह दिया,\nलगा जैसे घर के आँगन में फूल खिल गए थे।”"
+      },
+      {
+        tag: "Chapter 09",
+        title: "एक घर से दूसरे घर तक का सफ़र",
+        paragraphs: [
+          "साक्षी के घर वापस लौटने के बाद हमारा मिशन एक बार फिर शुरू हो गया था—मुझे उसके परिवार से मिलवाने का मिशन।",
+          "लेकिन इस बार हमारे सामने एक नई परेशानी थी।",
+          "अगर साक्षी घर पहुँचते ही अचानक सबको बता देती कि वह मुझसे शादी करना चाहती है, तो उसके घरवालों को शायद यही लगता कि वह चंडीगढ़ पढ़ाई करने नहीं, बल्कि मुझसे मिलने और हमारे रिश्ते को आगे बढ़ाने गई थी। उन्हें लग सकता था कि पढ़ाई तो बस एक बहाना था।",
+          "इसलिए हमने तय किया कि जल्दबाज़ी नहीं करेंगे। थोड़ा वक़्त लेंगे, धीरे-धीरे घर का माहौल बनाएँगे और फिर सही मौक़ा देखकर बात करेंगे।",
+          "कुछ समय बाद आख़िरकार वह मौक़ा आ ही गया।",
+          "साक्षी ने हिम्मत जुटाई और अपने घरवालों को मेरे बारे में बता दिया।",
+          "उसके पापा ने उसकी बात को समझा। उन्होंने कहा कि आख़िरकार वही होगा, जो बच्चे चाहेंगे। लेकिन उसकी मम्मी के मन में जाति को लेकर आपत्ति थी। उनके लिए अंतरजातीय विवाह स्वीकार करना आसान नहीं था। उन्होंने इस रिश्ते के लिए मना कर दिया।",
+          "लेकिन साक्षी भी अपने फ़ैसले पर अडिग थी।",
+          "उसने साफ़ कर दिया कि शादी होगी तो मुझसे ही होगी और सबकी रज़ामंदी से होगी। वह भागकर शादी नहीं करना चाहती थी। वह न अपना परिवार खोना चाहती थी और न मुझे।",
+          "वह चाहती थी कि जिस तरह मैंने उसे अपने घर में सम्मान और अपनापन दिया है, उसी तरह वह भी मुझे अपने घर में वही जगह दिलाए।",
+          "उसकी यह बात मेरे लिए बहुत मायने रखती थी।",
+          "मैंने भी उसे पूरा भरोसा दिया कि उसे जितना वक़्त चाहिए, वह ले सकती है। मैं उसके लिए इंतज़ार करूँगा। उसे अपने परिवार को मनाने के लिए जितना समय लगेगा, मैं पीछे नहीं हटूँगा।",
+          "और फिर साक्षी अपने मिशन पर लग गई।",
+          "लेकिन यह मिशन आसान नहीं था।",
+          "घर में कई बार बहस हुई, उसे ताने सुनने पड़े, कई बार मुश्किल हालात का सामना पड़ा। लेकिन वह सब सहती रही। उसके मन में बस एक ही बात थी कि उसे मुझे अपने परिवार का हिस्सा बनाना है और वह भी उसी इज़्ज़त के साथ, जिस इज़्ज़त से मैंने उसे अपने परिवार में जगह दी थी।",
+          "धीरे-धीरे उसकी मम्मी का रुख़ थोड़ा नरम पड़ने लगा।",
+          "एक दिन उन्होंने साक्षी से पूछा कि क्या मोहित सच में तुम्हारा इंतज़ार कर लेगा? तुम्हारी पढ़ाई अभी चल रही है, तुम अभी कमाती भी नहीं हो। क्या वह इतने समय तक तुम्हारे लिए रुका रहेगा?",
+          "साक्षी ने बिना देर किए जवाब दिया कि वह वहीं बैठा है मेरे लिए। जब तक आप नहीं मान जाते, वह पीछे हटने वाला नहीं है।",
+          "और यह बात सच भी थी।",
+          "मैंने उसे पहले ही कह दिया था कि उसे किसी तरह की चिंता करने की ज़रूरत नहीं है। मैं उसके साथ हूँ और उसका इंतज़ार कर सकता हूँ।",
+          "साक्षी ने मेरे और मेरे परिवार के कुछ वीडियो भी अपनी मम्मी को दिखाए, जिनमें घरवाले उसकी तारीफ़ कर रहे थे। मैंने अपने घर की तस्वीरें और वीडियो भी भेजे, ताकि उन्हें हमारे परिवार और माहौल के बारे में पता चल सके।",
+          "यहाँ तक कि मैंने अपनी सैलरी स्लिप तक भेज दी, ताकि अगर उनके मन में मेरी नौकरी या आर्थिक स्थिति को लेकर कोई सवाल हो, तो उसका जवाब भी मिल जाए।",
+          "हम अपनी तरफ़ से कोई कमी नहीं छोड़ना चाहते थे।",
+          "लेकिन लगता था कि हर बार जब एक परेशानी कम होती है, तो दूसरी सामने आ जाती है।",
+          "अब बात कुंडली और गुण मिलाने तक पहुँच गई।",
+          "उसकी मम्मी चाहती थीं कि शादी से पहले कुंडली के गुण भी ठीक से मिलाए जाएँ। जबकि हम पहले ही कुंडली मिलवा चुके थे और उतने गुण नहीं मिल रहे थे, जितने आमतौर पर अपेक्षित माने जाते हैं।",
+          "अब हमारे सामने एक और चुनौती थी।",
+          "साक्षी ने एक बार मुझसे कहा कि अगर हम मेरा जन्म समय थोड़ा अलग बता दें, तो शायद गुण मिल जाएँ और रास्ता आसान हो जाए।",
+          "लेकिन इस मामले में मेरा फ़ैसला बिल्कुल साफ़ था।",
+          "मैंने उसे समझाया कि मैं झूठ के सहारे यह रिश्ता नहीं जोड़ना चाहता। शादी सिर्फ़ दो लोगों का रिश्ता नहीं होती, दो परिवार भी आपस में जुड़ते हैं। मैं नहीं चाहता था कि हमारी शादी किसी गलत जानकारी या धोखे की बुनियाद पर हो।",
+          "मैंने उससे कहा कि शादी तो हम करेंगे ही, और जितने गुण सही जानकारी के आधार पर मिल रहे हैं, उतने में ही करेंगे। किसी को ग़लत बात बताकर मनाने की ज़रूरत नहीं है।",
+          "शुरुआत में साक्षी थोड़ी अड़ी रही, लेकिन बाद में वह भी मेरी बात समझ गई।",
+          "वक़्त बीतता गया, मगर कोई ठोस जवाब नहीं आ रहा था।",
+          "बीच में दो-तीन बार ऐसा भी हुआ कि उसके घरवालों की तरफ़ से मुझसे फ़ोन पर बात करने की बात कही गई। मैं इंतज़ार करता रहा, लेकिन फ़ोन कभी नहीं आया।",
+          "ऐसे ही कुछ वक़्त गुज़र गया।",
+          "फिर एक दिन मैंने एक अलग फ़ैसला लिया।",
+          "मैंने साक्षी से कहा कि आज से तुम अपने घर में न शादी की बात उठाओगी और न मेरा ज़िक्र करके किसी को मनाने की कोशिश करोगी। अब देखते हैं कि वे कब तक इस बात पर अड़े रहते हैं।",
+          "हमने कुछ समय के लिए इस विषय पर बात करना बंद कर दिया।",
+          "और शायद इस बार ख़ामोशी ने वह काम कर दिया, जो हमारी बार-बार की कोशिशें नहीं कर पा रही थीं।",
+          "कुछ दिन बीते तो उसके घरवाले ख़ुद उससे पूछने लगे कि क्या अब उसकी मोहित से बात नहीं होती?",
+          "साक्षी ने जवाब दिया कि बात तो होती है और हमेशा होती रहेगी। लेकिन हर बार आप लोग उसे उम्मीद देते हैं और फिर उसकी उम्मीद तोड़ देते हैं। इसलिए हमने अब इस बारे में बात करना ही बंद कर दिया है।",
+          "शायद पहली बार उसके घरवालों को यह एहसास हुआ कि यह कोई कुछ दिनों का आकर्षण नहीं है, जिसे वक़्त के साथ भुलाया जा सकेगा।",
+          "धीरे-धीरे उसकी मम्मी का रुख़ और नरम होने लगा और वह भी साक्षी के पक्ष में कुछ हद तक आने लगीं।",
+          "उसके पापा ने भी कहा कि अगर गुण और कुंडली को लेकर इतनी ही चिंता है, तो शादी के बाद पूजा करवा लेंगे।",
+          "यह हमारे लिए एक छोटी-सी राहत थी।",
+          "आज की तारीख़ में उसके घर के सभी लोग मेरे बारे में जानते हैं। उन्हें पता है कि हम दोनों अपने रिश्ते को लेकर गंभीर हैं और पीछे हटने वाले नहीं हैं।",
+          "हालाँकि उसकी मम्मी की तरफ़ से अभी पूरी तरह सहमति नहीं मिली है और मेरी उनसे अभी तक सीधे बात भी नहीं हुई है।",
+          "लेकिन उम्मीद अब पहले से कहीं ज़्यादा है।",
+          "इस दिवाली मैंने अंकल और आंटी को ऑडियो मैसेज भेजे थे। मैंने उनसे बहुत प्यार और सम्मान के साथ अपने मन की बात कही और उन्हें समझाने की कोशिश की कि मैं साक्षी को लेकर कितना गंभीर हूँ और उसे कितनी इज़्ज़त से अपने जीवन में रखना चाहता हूँ।",
+          "अब हमें पूरी उम्मीद है कि बहुत जल्द सब कुछ ठीक होगा और साक्षी मेरी जीवनसंगिनी बनेगी।",
+          "और फिर वह दिन आएगा, जब आज तक दो अलग-अलग घरों में रहकर एक-दूसरे को अपना मानने वाले हम दोनों, एक ही घर में साथ रहेंगे।"
+        ],
+        shayari: "“घर की हर दीवार में अब तेरा ही रंग दिखता है,\nदूर रहकर भी तू हर पल मेरे आँगन में बसता है।\nमेरे परिवार ने तो तुझे अपना बना लिया है जान,\nअब तेरे घर का हिस्सा बनने का सफ़र शुरू होता है।”"
+      },
+      {
+        tag: "Epilogue • आख़िरी पन्ना",
+        title: "आख़िरी पन्ना — अभी तो कहानी बाक़ी है",
+        isEpilogue: true,
+        paragraphs: [
+          "आज जब पीछे मुड़कर देखता हूँ, तो लगता है कि हमारी कहानी कितने अजीब इत्तेफ़ाक़ों से शुरू हुई थी।",
+          "एक ऑनलाइन मुशायरा, एक तस्वीर, एक कोलाज, एक औपचारिक-सा मैसेज और फिर धीरे-धीरे बढ़ती हुई दोस्ती।",
+          "किसे पता था कि जिस लड़की ने कभी मेरी तस्वीर देखकर सोचा था कि पता नहीं इस लड़के की कोई गर्लफ्रेंड भी होगी या नहीं, वही एक दिन मेरी ज़िंदगी का सबसे ख़ूबसूरत हिस्सा बन जाएगी।",
+          "जिससे पहली बातचीत में मैंने उसे Hello Sir का जवाब दिया था, एक दिन उसी से पूछूँगा—“मुझसे शादी करनी है?”",
+          "जिस लड़की ने मेरे मुश्किल दिनों में मेरा साथ दिया, वही आज मेरे आने वाले हर दिन के ख़्वाब में शामिल है।",
+          "हमने साथ में बहुत कुछ देखा है। दूरियाँ देखी हैं, इंतज़ार देखा है, आँसू देखे हैं, परिवारों की असहमति देखी है और कई बार टूटती हुई उम्मीदों को फिर से जोड़ने की कोशिश की है।",
+          "लेकिन इन सबके बावजूद एक बात कभी नहीं बदली—हमारा एक-दूसरे को चुनना।",
+          "आज भी मुझे विश्वास है कि जिस दिन माता रानी के सामने बैठकर मैंने साक्षी का हाथ थामने का फ़ैसला किया था, वह फ़ैसला ग़लत नहीं था।",
+          "मैंने उससे सिर्फ़ शादी करने का वादा नहीं किया था, बल्कि उसके साथ एक ऐसी ज़िंदगी बनाने का सपना देखा था, जिसमें उसे कभी यह महसूस न हो कि उसने अपने परिवार को मनाने के लिए जो संघर्ष किया, वह बेकार गया।",
+          "मैं चाहता हूँ कि एक दिन उसके घरवाले भी उसे विदा करते वक़्त उतने ही ख़ुश हों, जितनी ख़ुशी मेरे घरवाले उसे अपने घर की बहू बनाकर महसूस करेंगे।",
+          "और उस दिन शायद हमारी कहानी का सबसे ख़ूबसूरत अध्याय शुरू होगा।",
+          "क्योंकि साक्षी, मैं तुम्हारे साथ सिर्फ़ अपनी बाक़ी ज़िंदगी नहीं बिताना चाहता, मैं तुम्हारे साथ हर वह ख़ुशी जीना चाहता हूँ, जिसका सपना हमने इन सालों में देखा है।",
+          "तुम मेरे आज का सुकून हो और आने वाले कल की सबसे ख़ूबसूरत उम्मीद।"
+        ],
+        shayari: "“आँधियों में भी जो चट्टान सा खड़ा रहा,\nहर एक ताने को चुपचाप जो सहा।\nसच्चाई के धागे से जो रिश्ता बुना है,\nउसकी मंज़िल अब बस तेरा साथ बना है।”"
+      }
+    ];
+
+    // ==================== STATE & ELEMENTS ====================
+    let currentPageIndex = 0;
+    let isCoverOpen = true;
+    let fontSizeRem = 1.125;
+    let isAnimating = false;
+
+    const coverView = document.getElementById("coverView");
+    const readerView = document.getElementById("readerView");
+    const topBar = document.getElementById("topBar");
+    const bookPageCard = document.getElementById("bookPageCard");
+    const chapterTag = document.getElementById("chapterTag");
+    const chapterTitle = document.getElementById("chapterTitle");
+    const chapterBody = document.getElementById("chapterBody");
+    const epilogueSpecial = document.getElementById("epilogueSpecial");
+    const shayariText = document.getElementById("shayariText");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const nextBtnLabel = document.getElementById("nextBtnLabel");
+    const progressDots = document.getElementById("progressDots");
+
+    // ==================== RENDER PAGE CONTENT ====================
+    function renderPage(index) {
+      const page = storyPages[index];
+      chapterTag.textContent = page.tag;
+      chapterTitle.textContent = page.title;
+
+      // Render paragraphs
+      chapterBody.innerHTML = page.paragraphs
+        .map(p => `<p>${p.replace(/\n/g, "<br/>")}</p>`)
+        .join("");
+
+      // Epilogue toggle
+      if (page.isEpilogue) {
+        epilogueSpecial.classList.remove("hidden");
+      } else {
+        epilogueSpecial.classList.add("hidden");
+      }
+
+      // Shayari
+      shayariText.textContent = page.shayari;
+
+      // Footer & Controls
+      pageIndicator.textContent = `पन्ना ${index + 1} / ${storyPages.length}`;
+      prevPageBtn.disabled = index === 0;
+
+      if (index === storyPages.length - 1) {
+        nextBtnLabel.textContent = "कवर पर लौटें";
+      } else {
+        nextBtnLabel.textContent = "अगला पन्ना";
+      }
+
+      updateProgressDots();
+    }
+
+    function updateProgressDots() {
+      progressDots.innerHTML = storyPages
+        .map((_, idx) => {
+          const active = idx === currentPageIndex;
+          return `<button type="button" aria-label="Go to page ${idx + 1}" onclick="jumpToPage(${idx})" class="h-2.5 rounded-full transition-all duration-300 ${
+            active ? "w-7 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]" : "w-2.5 bg-amber-200/35 hover:bg-amber-200/65"
+          }"></button>`;
+        })
+        .join("");
+    }
+
+    function openBook(startIndex = 0) {
+      isCoverOpen = false;
+      currentPageIndex = startIndex;
+      renderPage(currentPageIndex);
+      coverView.classList.add("hidden");
+      topBar.classList.remove("hidden");
+      readerView.classList.remove("hidden");
+      readerView.classList.add("flex");
+      bookPageCard.classList.remove("flip-in-next", "flip-in-prev");
+      void bookPageCard.offsetWidth;
+      bookPageCard.classList.add("flip-in-next");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showCover() {
+      isCoverOpen = true;
+      readerView.classList.add("hidden");
+      readerView.classList.remove("flex");
+      topBar.classList.add("hidden");
+      coverView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function flipPage(direction) {
+      if (isAnimating) return;
+
+      if (direction === "next") {
+        if (currentPageIndex >= storyPages.length - 1) {
+          showCover();
+          return;
+        }
+        isAnimating = true;
+        bookPageCard.classList.remove("flip-in-next", "flip-in-prev", "flip-out-prev");
+        bookPageCard.classList.add("flip-out-next");
+
+        setTimeout(() => {
+          currentPageIndex++;
+          renderPage(currentPageIndex);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          bookPageCard.classList.remove("flip-out-next");
+          void bookPageCard.offsetWidth;
+          bookPageCard.classList.add("flip-in-next");
+          setTimeout(() => { isAnimating = false; }, 480);
+        }, 380);
+      } else if (direction === "prev") {
+        if (currentPageIndex <= 0) return;
+        isAnimating = true;
+        bookPageCard.classList.remove("flip-in-next", "flip-in-prev", "flip-out-next");
+        bookPageCard.classList.add("flip-out-prev");
+
+        setTimeout(() => {
+          currentPageIndex--;
+          renderPage(currentPageIndex);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          bookPageCard.classList.remove("flip-out-prev");
+          void bookPageCard.offsetWidth;
+          bookPageCard.classList.add("flip-in-prev");
+          setTimeout(() => { isAnimating = false; }, 480);
+        }, 380);
+      }
+    }
+
+    window.jumpToPage = function (idx) {
+      if (idx === currentPageIndex && !isCoverOpen) {
+        closeToc();
+        return;
+      }
+      closeToc();
+      if (isCoverOpen) {
+        openBook(idx);
+        return;
+      }
+      const dir = idx > currentPageIndex ? "next" : "prev";
+      isAnimating = true;
+      bookPageCard.classList.add(dir === "next" ? "flip-out-next" : "flip-out-prev");
+      setTimeout(() => {
+        currentPageIndex = idx;
+        renderPage(currentPageIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        bookPageCard.classList.remove("flip-out-next", "flip-out-prev");
+        void bookPageCard.offsetWidth;
+        bookPageCard.classList.add(dir === "next" ? "flip-in-next" : "flip-in-prev");
+        setTimeout(() => { isAnimating = false; }, 480);
+      }, 360);
+    };
+
+    // ==================== TABLE OF CONTENTS ====================
+    const tocBackdrop = document.getElementById("tocBackdrop");
+    const tocList = document.getElementById("tocList");
+
+    function buildToc() {
+      tocList.innerHTML = storyPages
+        .map(
+          (p, i) => `
+          <button type="button" onclick="jumpToPage(${i})" class="w-full text-left p-3.5 rounded-xl border border-amber-400/25 hover:border-amber-400/65 bg-black/25 hover:bg-amber-400/15 transition flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs font-cormorant uppercase tracking-wider text-amber-300 font-semibold">${p.tag}</div>
+              <div class="text-sm sm:text-base text-amber-50 font-medium mt-0.5">${p.title}</div>
+            </div>
+            <span class="text-xs text-amber-300/75 font-cormorant shrink-0 mt-1">पन्ना ${i + 1}</span>
+          </button>`
+        )
+        .join("");
+    }
+
+    function openToc() {
+      buildToc();
+      tocBackdrop.classList.remove("hidden");
+    }
+
+    function closeToc() {
+      tocBackdrop.classList.add("hidden");
+    }
+
+    document.getElementById("openTocBtn").addEventListener("click", openToc);
+    document.getElementById("closeTocBtn").addEventListener("click", closeToc);
+    tocBackdrop.addEventListener("click", (e) => {
+      if (e.target === tocBackdrop) closeToc();
+    });
+
+    // ==================== FONT SIZE TOGGLE ====================
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      fontSizeRem = Math.min(1.45, +(fontSizeRem + 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--reader-font-size", `${fontSizeRem}rem`);
+    });
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      fontSizeRem = Math.max(0.95, +(fontSizeRem - 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--reader-font-size", `${fontSizeRem}rem`);
+    });
+
+    // ==================== PHOTO UPLOAD HANDLERS ====================
+    const coverPhotoInput = document.getElementById("coverPhotoInput");
+    const coverPhotoImg = document.getElementById("coverPhotoImg");
+    const coverPhotoPlaceholder = document.getElementById("coverPhotoPlaceholder");
+    const coverPhotoBtnText = document.getElementById("coverPhotoBtnText");
+
+    function triggerCoverUpload() {
+      coverPhotoInput.click();
+    }
+    document.getElementById("coverPhotoFrame").addEventListener("click", triggerCoverUpload);
+    document.getElementById("addCoverPhotoBtn").addEventListener("click", triggerCoverUpload);
+
+    coverPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        coverPhotoImg.src = ev.target.result;
+        coverPhotoImg.classList.remove("hidden");
+        coverPhotoPlaceholder.classList.add("hidden");
+        coverPhotoBtnText.textContent = "Change Cover Photo";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const epiloguePhotoInput = document.getElementById("epiloguePhotoInput");
+    const epiloguePhotoImg = document.getElementById("epiloguePhotoImg");
+    const epiloguePhotoPlaceholder = document.getElementById("epiloguePhotoPlaceholder");
+    const epiloguePhotoBtnText = document.getElementById("epiloguePhotoBtnText");
+
+    function triggerEpilogueUpload() {
+      epiloguePhotoInput.click();
+    }
+    document.getElementById("epiloguePhotoFrame").addEventListener("click", triggerEpilogueUpload);
+    document.getElementById("addEpiloguePhotoBtn").addEventListener("click", triggerEpilogueUpload);
+
+    epiloguePhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        epiloguePhotoImg.src = ev.target.result;
+        epiloguePhotoImg.classList.remove("hidden");
+        epiloguePhotoPlaceholder.classList.add("hidden");
+        epiloguePhotoBtnText.textContent = "Change Photo";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==================== NAVIGATION & SWIPE ====================
+    document.getElementById("openBookBtn").addEventListener("click", () => openBook(0));
+    document.getElementById("goCoverBtn").addEventListener("click", showCover);
+    prevPageBtn.addEventListener("click", () => flipPage("prev"));
+    nextPageBtn.addEventListener("click", () => flipPage("next"));
+
+    document.addEventListener("keydown", (e) => {
+      if (isCoverOpen || !tocBackdrop.classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") flipPage("next");
+      if (e.key === "ArrowLeft") flipPage("prev");
+    });
+
+    // Touch swipe support on reader page
+    let touchStartX = 0;
+    let touchStartY = 0;
+    bookPageCard.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    bookPageCard.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) flipPage("next");
+        else flipPage("prev");
+      }
+    }, { passive: true });
+
+    // ==================== AMBIENT FLOATING GOLD SPARKLES & PETALS ====================
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const aCtx = ambientCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      celebrationCanvas.width = window.innerWidth;
+      celebrationCanvas.height = window.innerHeight;
+    }
+
+    function initAmbientParticles() {
+      particles = [];
+      const count = Math.min(42, Math.floor(window.innerWidth / 28));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          r: 1.5 + Math.random() * 3,
+          vy: -0.25 - Math.random() * 0.45,
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: 0.25 + Math.random() * 0.55,
+          isPetal: i % 4 === 0,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02
+        });
+      }
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      for (const p of particles) {
+        p.x += p.vx + Math.sin(p.angle) * 0.2;
+        p.y += p.vy;
+        p.angle += p.spin;
+
+        if (p.y < -12) {
+          p.y = ambientCanvas.height + 12;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        if (p.x < -12) p.x = ambientCanvas.width + 12;
+        if (p.x > ambientCanvas.width + 12) p.x = -12;
+
+        aCtx.save();
+        aCtx.translate(p.x, p.y);
+        aCtx.rotate(p.angle);
+        if (p.isPetal) {
+          aCtx.fillStyle = `rgba(244, 114, 152, ${p.alpha * 0.65})`;
+          aCtx.beginPath();
+          aCtx.ellipse(0, 0, p.r * 2.1, p.r * 1.1, 0, 0, Math.PI * 2);
+          aCtx.fill();
+        } else {
+          const grad = aCtx.createRadialGradient(0, 0, 0, 0, 0, p.r * 2);
+          grad.addColorStop(0, `rgba(248, 226, 148, ${p.alpha})`);
+          grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+          aCtx.fillStyle = grad;
+          aCtx.beginPath();
+          aCtx.arc(0, 0, p.r * 2, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+        aCtx.restore();
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+
+    // ==================== BIRTHDAY CELEBRATION SHOWER ====================
+    const celebrationCanvas = document.getElementById("celebrationCanvas");
+    const cCtx = celebrationCanvas.getContext("2d");
+    let celebrationItems = [];
+    let celebrationRunning = false;
+
+    function triggerBirthdayShower() {
+      const colors = ["#d4af37", "#f3e5ab", "#e11d48", "#fb7185", "#fda4af", "#ffd700"];
+      for (let i = 0; i < 85; i++) {
+        celebrationItems.push({
+          x: Math.random() * celebrationCanvas.width,
+          y: -20 - Math.random() * 260,
+          size: 8 + Math.random() * 12,
+          vy: 1.8 + Math.random() * 2.8,
+          vx: (Math.random() - 0.5) * 2.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.08,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          type: Math.random() > 0.45 ? "heart" : "petal",
+          alpha: 0.95
+        });
+      }
+      if (!celebrationRunning) {
+        celebrationRunning = true;
+        animateCelebration();
+      }
+    }
+
+    function drawHeart(ctx, size, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size * 0.5;
+      ctx.moveTo(0, s * 0.4);
+      ctx.bezierCurveTo(-s, -s * 0.6, -s * 1.8, s * 0.4, 0, s * 1.6);
+      ctx.bezierCurveTo(s * 1.8, s * 0.4, s, -s * 0.6, 0, s * 0.4);
+      ctx.fill();
+    }
+
+    function animateCelebration() {
+      cCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+      celebrationItems = celebrationItems.filter(item => item.y < celebrationCanvas.height + 40 && item.alpha > 0.02);
+
+      for (const item of celebrationItems) {
+        item.x += item.vx + Math.sin(item.rot) * 0.8;
+        item.y += item.vy;
+        item.rot += item.vRot;
+        if (item.y > celebrationCanvas.height * 0.8) {
+          item.alpha -= 0.015;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, item.alpha);
+        cCtx.translate(item.x, item.y);
+        cCtx.rotate(item.rot);
+        if (item.type === "heart") {
+          drawHeart(cCtx, item.size, item.color);
+        } else {
+          cCtx.fillStyle = item.color;
+          cCtx.beginPath();
+          cCtx.ellipse(0, 0, item.size * 0.7, item.size * 0.38, 0, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+
+      if (celebrationItems.length > 0) {
+        requestAnimationFrame(animateCelebration);
+      } else {
+        celebrationRunning = false;
+      }
+    }
+
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      triggerBirthdayShower();
+      document.getElementById("celebrateHint").textContent = "जन्मदिन मुबारक हो साक्षी! हमेशा ऐसे ही मुस्कुराती रहो ❤️✨";
+    });
+
+    // Initialize on load
+    window.addEventListener("resize", () => {
+      resizeCanvases();
+      initAmbientParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvases();
+      initAmbientParticles();
+      animateAmbient();
+    };
+  </script>
+</body>
+</html>
