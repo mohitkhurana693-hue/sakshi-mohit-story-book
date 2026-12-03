@@ -1437,13 +1437,6 @@
       animateAmbient();
     };
   </script>
-  <audio id="bgMusic" src="instrumental.mp3" loop preload="auto"></audio>
-
-<button id="musicToggle" onclick="toggleMusic()" aria-label="Toggle music"
-  style="position:fixed;bottom:20px;right:20px;z-index:9999;padding:10px 16px;border-radius:999px;border:1px solid rgba(212,175,55,0.5);background:rgba(42,8,19,0.9);color:#f3e5ab;font-family:inherit;font-size:14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.35);">
-  ♫ Play Music
-</button>
-
 <script>
   const bgMusic = document.getElementById("bgMusic");
   const musicBtn = document.getElementById("musicToggle");
@@ -1451,14 +1444,16 @@
 
   bgMusic.volume = 0.45;
 
-  function toggleMusic() {
+  async function toggleMusic() {
     if (!isPlaying) {
-      bgMusic.play().then(() => {
+      try {
+        await bgMusic.play();
         isPlaying = true;
         musicBtn.textContent = "❚❚ Pause Music";
-      }).catch(() => {
-        musicBtn.textContent = "♫ Tap Again";
-      });
+      } catch (err) {
+        musicBtn.textContent = "♫ Audio Error";
+        console.error("Audio play failed:", err);
+      }
     } else {
       bgMusic.pause();
       isPlaying = false;
@@ -1466,5 +1461,6 @@
     }
   }
 </script>
+
 </body>
 </html>
