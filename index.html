@@ -1437,5 +1437,18 @@
       animateAmbient();
     };
   </script>
+  <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="bgmBtn" style="position:fixed;bottom:16px;right:16px;z-index:9999;width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer">🎵</button>
+<script>
+(function(){
+  var a=document.getElementById('bgm'), b=document.getElementById('bgmBtn');
+  a.volume=0.6;
+  function sync(){ b.textContent = a.paused ? '🔇' : '🎵'; }
+  function start(){ a.play().then(sync).catch(function(){}); }
+  b.addEventListener('click', function(e){ e.stopPropagation(); a.paused ? start() : a.pause(); sync(); });
+  document.addEventListener('click', function once(){ if(a.paused) start(); document.removeEventListener('click', once); }, {once:true});
+  document.addEventListener('touchstart', function once2(){ if(a.paused) start(); document.removeEventListener('touchstart', once2); }, {once:true});
+})();
+</script>
 </body>
 </html>
